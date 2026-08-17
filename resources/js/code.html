@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ProFinance Landing Page</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style data-purpose="custom-utilities">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f9f9f9;
+      color: #111827;
+    }
+
+    .lime-bg { background-color: #d9ff5f; }
+    .lime-text { color: #d9ff5f; }
+    
+    .font-jakarta {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    
+    /* Rounded shapes */
+    .shape-blob-1 {
+      border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    }
+  </style>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            lime: {
+              400: '#d9ff5f',
+              500: '#c2e62a',
+            },
+            dark: '#111827'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="antialiased font-sans">
+<!-- BEGIN: MainHeader -->
+<header class="max-w-7xl mx-auto px-6 py-6 flex justify-between items-center">
+<div class="flex items-center space-x-2">
+<img alt="ProFinance Logo" class="h-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVesgz9MI6OOCpEWdSiZs6zr9C1Nomk8XhshZpK5654TxVcVG0aBdtDzJMcV2VGE3jh3vva0-WUxK0cdsZ3FwPw-NpP6XdcenPeC5TEwtF32yqHjFZtJhCD1IOodoJVjw9UvANUkJhyfnorLdPbnNI1zGQyrQDp7LuPjIyR-Rnia_tFHPRXMeX8UFwuttY_jlzGy2nECf6nuvM6P62M_7KOAp2IDcbDSMm2JxvDL7Tm_smoBmYPXeIPw"/>
+</div>
+<nav class="hidden md:flex space-x-8 text-sm font-medium text-gray-600">
+<a class="hover:text-black" href="#">About Us</a>
+<a class="hover:text-black" href="#">Catalog</a>
+<a class="hover:text-black" href="#">Price</a>
+<a class="hover:text-black" href="#">Help</a>
+</nav>
+<div class="flex space-x-4">
+<button class="px-6 py-2 rounded-full border border-gray-200 text-sm font-medium hover:bg-gray-50">Log In</button>
+<button class="px-6 py-2 rounded-full bg-black text-white text-sm font-medium flex items-center space-x-2 hover:bg-gray-800">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.22-1.99 1.09-3.15-1.01.04-2.25.67-3 1.5-.66.72-1.24 1.91-1.08 3.05 1.1-.09 2.24-.59 2.99-1.4z"></path></svg>
+<span>Download App</span>
+</button>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: HeroSection -->
+<section class="max-w-7xl mx-auto px-6 py-12">
+<div class="lime-bg rounded-3xl p-12 md:p-20 relative overflow-hidden flex flex-col md:flex-row items-center justify-between">
+<!-- Hero Content -->
+<div class="z-10 max-w-lg relative">
+<h1 class="text-6xl md:text-7xl font-bold tracking-tight mb-6 leading-tight">Invest for <br/> the Future</h1>
+<p class="text-gray-800 text-lg mb-10 w-4/5">Work with all the necessary information and tools to boost money flow from your capital investment using ProFinance!</p>
+<div class="flex items-center space-x-6">
+<button class="px-8 py-4 rounded-full bg-black text-white font-medium flex items-center space-x-2 hover:bg-gray-800">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.22-1.99 1.09-3.15-1.01.04-2.25.67-3 1.5-.66.72-1.24 1.91-1.08 3.05 1.1-.09 2.24-.59 2.99-1.4z"></path></svg>
+<span>Download App</span>
+</button>
+</div>
+<div class="mt-16">
+<a class="text-sm font-medium flex items-center space-x-2" href="#">
+<span>Find Out More</span>
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 14l-7 7m0 0l-7-7m7 7V3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</a>
+</div>
+<!-- Decorative Arrow -->
+<svg class="absolute top-10 right-0 w-32 h-32 text-black translate-x-full -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="3" viewbox="0 0 200 200">
+<path d="M10,50 Q100,0 180,50 T150,150 Q100,180 20,100" stroke-linecap="round"></path>
+<path d="M10,90 L20,100 L30,80" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<!-- Hero Images (Mockups) -->
+<div class="relative mt-12 md:mt-0 w-full md:w-1/2 h-96 flex justify-end">
+<!-- Placeholder for stacked mobile app screens -->
+<div class="absolute right-0 top-0 w-64 h-[500px] bg-white rounded-[40px] shadow-2xl border-8 border-white overflow-hidden transform rotate-6 translate-y-[-10%] translate-x-[20%]">
+<div class="w-full h-full bg-gray-900 p-6 text-white flex flex-col justify-between">
+<div>
+<p class="text-xs text-gray-400">Apple Inc</p>
+<h3 class="text-2xl font-bold">$132.15 <span class="text-green-400 text-sm font-normal">+1.25%</span></h3>
+</div>
+<!-- Mock Chart -->
+<div class="h-32 w-full border-b border-gray-700 relative">
+<svg class="absolute bottom-0 w-full h-full text-lime-400" fill="none" preserveaspectratio="none" stroke="currentColor" stroke-width="2" viewbox="0 0 100 100">
+<path d="M0,80 Q20,20 40,60 T80,40 T100,10"></path>
+</svg>
+</div>
+<div class="flex justify-between pb-4">
+<button class="bg-red-500 text-white w-[48%] py-3 rounded-xl font-bold">Sell</button>
+<button class="bg-lime-400 text-black w-[48%] py-3 rounded-xl font-bold">Buy</button>
+</div>
+</div>
+</div>
+<div class="absolute right-20 top-20 w-72 h-[500px] bg-white rounded-[40px] shadow-2xl border-8 border-gray-100 overflow-hidden transform -rotate-3 z-10 translate-y-[-20%]">
+<div class="p-6">
+<h3 class="text-xl font-bold mb-4">Market</h3>
+<div class="bg-gray-100 rounded-full py-2 px-4 flex items-center text-gray-400 text-sm mb-6">
+<svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                Find stocks, funds...
+              </div>
+<p class="text-xs font-bold text-gray-400 mb-2 tracking-wider">COLLECTIONS</p>
+<div class="bg-black text-white p-4 rounded-2xl mb-6">
+<p class="font-bold text-sm">Dividend Strategy</p>
+<p class="text-xs text-gray-400 mb-2">Balanced diversified portfolio</p>
+<p class="text-lime-400 font-bold text-lg">+6.48%</p>
+</div>
+<p class="text-xs font-bold text-gray-400 mb-2 tracking-wider">FAVORITES</p>
+<div class="flex space-x-4">
+<div class="border border-gray-200 rounded-xl p-3 flex-1">
+<div class="w-8 h-8 bg-gray-100 rounded-full mb-2"></div>
+<p class="font-bold text-sm">Apple</p>
+<p class="text-green-500 text-xs">+1.25%</p>
+</div>
+<div class="border border-gray-200 rounded-xl p-3 flex-1">
+<div class="w-8 h-8 bg-green-100 rounded-full mb-2"></div>
+<p class="font-bold text-sm">Spotify</p>
+<p class="text-green-500 text-xs">+2.04%</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: FeatureCards -->
+<section class="max-w-7xl mx-auto px-6 py-12">
+<div class="mb-8">
+<h2 class="text-4xl font-bold leading-tight">Get the Most Out <br/> of Your Investments</h2>
+</div>
+<div class="grid md:grid-cols-2 gap-6">
+<!-- Card 1 -->
+<div class="bg-gray-100 rounded-3xl p-10 flex flex-col justify-between relative overflow-hidden h-64">
+<div class="relative z-10 w-2/3">
+<h3 class="text-2xl font-bold mb-3">Unlimited Portfolio Accounts</h3>
+<p class="text-gray-600 mb-6">Manage all your financial assets from one place</p>
+<a class="font-medium flex items-center space-x-2 text-sm" href="#">
+<span>Read More</span>
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</a>
+</div>
+<!-- Decorative Elements -->
+<div class="absolute right-0 bottom-0 w-32 h-32 bg-lime-400 shape-blob-1 translate-x-1/4 translate-y-1/4"></div>
+<div class="absolute right-12 bottom-0 w-16 h-20 bg-black rounded-t-full"></div>
+</div>
+<!-- Card 2 -->
+<div class="bg-gray-100 rounded-3xl p-10 flex flex-col justify-between relative overflow-hidden h-64">
+<div class="relative z-10 w-2/3">
+<h3 class="text-2xl font-bold mb-3">Full Analytics in Your App</h3>
+<p class="text-gray-600 mb-6">Analyze the results and try different strategies for more income</p>
+<a class="font-medium flex items-center space-x-2 text-sm" href="#">
+<span>Read More</span>
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</a>
+</div>
+<!-- Decorative Chart -->
+<div class="absolute right-8 top-1/2 -translate-y-1/2 w-32 h-32 rounded-full border-8 border-gray-200 flex items-center justify-center">
+<div class="w-full h-full rounded-full border-8 border-lime-400 border-t-transparent border-r-transparent transform rotate-45 absolute"></div>
+<div class="w-full h-full rounded-full border-8 border-red-400 border-b-transparent border-l-transparent border-r-transparent transform -rotate-45 absolute"></div>
+<svg class="w-16 h-16 text-black absolute" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M7 17L17 7M17 7H10M17 7V14" stroke-linecap="round" stroke-linejoin="round"></path><path d="M3 20c2-2 4-6 7-4s5 2 7-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</div>
+</div>
+</div>
+</section>
+<!-- END: FeatureCards -->
+<!-- BEGIN: AdvantagesSection -->
+<section class="max-w-7xl mx-auto px-6 py-20">
+<div class="grid md:grid-cols-4 gap-12">
+<div class="md:col-span-1">
+<h2 class="text-4xl font-bold mb-4">Advantages</h2>
+<p class="text-gray-600">We listen to our customers and work with them to improve the user experience of our platform</p>
+</div>
+<div class="md:col-span-3 grid sm:grid-cols-2 gap-x-12 gap-y-16">
+<!-- Advantage 1 -->
+<div>
+<h4 class="text-lg font-bold mb-2 flex items-center gap-2"><span class="text-xl">🚀</span> Smooth Start</h4>
+<p class="text-gray-600 mb-4 text-sm">Without a visit to the office, we will set up your brokerage account in 5 minutes</p>
+<button class="px-4 py-2 text-xs font-medium border border-gray-200 rounded-full hover:bg-gray-50">Open an Account</button>
+</div>
+<!-- Advantage 2 -->
+<div>
+<h4 class="text-lg font-bold mb-2 flex items-center gap-2"><span class="text-xl">📞</span> 24/7 Support</h4>
+<p class="text-gray-600 mb-4 text-sm">Our support team is always available to answer questions and resolve any issues</p>
+<button class="px-4 py-2 text-xs font-medium border border-gray-200 rounded-full hover:bg-gray-50">Ask a Question</button>
+</div>
+<!-- Advantage 3 -->
+<div>
+<h4 class="text-lg font-bold mb-2 flex items-center gap-2"><span class="text-xl">📄</span> Low Commissions</h4>
+<p class="text-gray-600 mb-4 text-sm">We give you the best rate we can for any kind of transactions. No extra fees</p>
+<button class="px-4 py-2 text-xs font-medium border border-gray-200 rounded-full hover:bg-gray-50">Explore Prices</button>
+</div>
+<!-- Advantage 4 -->
+<div>
+<h4 class="text-lg font-bold mb-2 flex items-center gap-2"><span class="text-xl">📈</span> Invest Any Amount</h4>
+<p class="text-gray-600 mb-4 text-sm">You don't have to have large sums to start investing, start small</p>
+<button class="px-4 py-2 text-xs font-medium border border-gray-200 rounded-full hover:bg-gray-50">Start Now</button>
+</div>
+</div>
+</div>
+</section>
+<!-- END: AdvantagesSection -->
+<!-- BEGIN: PartnersSection -->
+<section class="max-w-7xl mx-auto px-6 py-12 text-center">
+<h2 class="text-3xl font-bold mb-4">Our Partners</h2>
+<p class="text-gray-600 mb-10 max-w-md mx-auto">The largest banks, funds and exchanges from all over the world cooperate with us</p>
+<div class="flex flex-wrap justify-center items-center gap-6">
+<!-- Placeholder logos represented by circles with text/icons -->
+<div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center text-xs font-bold text-gray-400">NYSE</div>
+<div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center text-xs font-bold text-gray-400">MC</div>
+<div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center text-xs font-bold text-gray-400">citi</div>
+<div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center text-xs font-bold text-gray-400">VISA</div>
+<div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center text-xs font-bold text-gray-400">BoA</div>
+<div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center text-xs font-bold text-gray-400">TD</div>
+<div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center text-xs font-bold text-gray-400">JPM</div>
+<div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center text-xs font-bold text-gray-400">HSBC</div>
+</div>
+</section>
+<!-- END: PartnersSection -->
+<!-- BEGIN: BannerSection -->
+<section class="max-w-7xl mx-auto px-6 py-20 relative">
+<div class="bg-black rounded-3xl p-12 md:p-20 flex flex-col md:flex-row items-center justify-between relative overflow-hidden h-80">
+<div class="relative z-10 w-full md:w-1/2">
+<h2 class="text-4xl font-bold text-white mb-8 leading-tight">Keep Your Finger on the <br/> Investment Market Pulse</h2>
+<button class="px-6 py-3 rounded-full bg-white text-black font-medium flex items-center space-x-2 hover:bg-gray-200 inline-flex">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.22-1.99 1.09-3.15-1.01.04-2.25.67-3 1.5-.66.72-1.24 1.91-1.08 3.05 1.1-.09 2.24-.59 2.99-1.4z"></path></svg>
+<span>Download App</span>
+</button>
+</div>
+<!-- Decorative Line -->
+<svg class="absolute top-0 left-0 w-full h-full text-gray-800" fill="none" preserveaspectratio="none" stroke="currentColor" stroke-width="1" viewbox="0 0 100 100">
+<path d="M0,50 Q20,20 40,50 T100,50"></path>
+</svg>
+<!-- Phone Mockup -->
+<div class="absolute right-20 bottom-0 translate-y-1/4 w-64 h-[450px] bg-white rounded-t-3xl border-8 border-gray-800 p-4 shadow-2xl z-20">
+<p class="text-xs text-gray-400 text-center mb-1">TOTAL BALANCE</p>
+<h3 class="text-2xl font-bold text-center mb-6">$16,988.31</h3>
+<div class="bg-gray-900 rounded-xl p-4 text-white mb-4">
+<p class="text-xs text-gray-400">Brokerage Account</p>
+<p class="font-bold">$5,738.70</p>
+</div>
+<p class="text-xs font-bold text-gray-400 mb-2">STOCKS</p>
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<div class="flex items-center space-x-2">
+<div class="w-6 h-6 bg-gray-200 rounded-full"></div>
+<p class="text-sm font-bold">Apple</p>
+</div>
+<p class="text-sm font-bold">$1,882.03</p>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center space-x-2">
+<div class="w-6 h-6 bg-gray-200 rounded-full"></div>
+<p class="text-sm font-bold">Microsoft</p>
+</div>
+<p class="text-sm font-bold">$1,402.71</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: BannerSection -->
+<!-- BEGIN: DetailsSection -->
+<section class="max-w-7xl mx-auto px-6 py-20 space-y-32">
+<!-- Feature 1 -->
+<div class="flex flex-col md:flex-row items-center gap-16">
+<div class="w-full md:w-1/2 relative">
+<div class="bg-black rounded-3xl w-full h-64 relative z-10 p-8 flex flex-col justify-end text-white">
+<div class="text-right mb-4">
+<p class="text-xl font-bold">135.76</p>
+<p class="text-lime-400 text-sm">+1.25%</p>
+</div>
+<svg class="w-full h-24 text-lime-400" fill="none" preserveaspectratio="none" stroke="currentColor" stroke-width="2" viewbox="0 0 100 100">
+<path d="M0,80 Q10,60 20,70 T40,40 T60,60 T80,20 T100,30"></path>
+</svg>
+</div>
+</div>
+<div class="w-full md:w-1/2">
+<h2 class="text-4xl font-bold mb-4">Trade in Real Time</h2>
+<p class="text-gray-600">No more waiting. Your orders are executed immediately, the price of your securities is updated every second and ProFinance always has the most relevant information</p>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="flex flex-col md:flex-row items-center gap-16">
+<div class="w-full md:w-5/12">
+<h2 class="text-5xl font-bold mb-6 leading-tight font-jakarta">100,000+ <br/> Stonks in Your App</h2>
+<p class="text-gray-600 text-lg leading-relaxed">Trade through ProFinance and you'll gain access to thousands of financial markets from around the world, using a wide range of investment tools. We are sure you will find the paper that's right for your investment strategy.</p>
+</div>
+<div class="w-full md:w-7/12 relative h-[500px] flex items-center justify-center font-jakarta">
+<!-- Background Elements -->
+<div class="absolute w-full h-full max-w-md mx-auto">
+<div class="absolute inset-0 bg-gradient-to-tr from-lime-100 to-transparent rounded-full blur-3xl opacity-60"></div>
+<svg class="absolute top-1/2 left-1/2 w-full h-full -translate-x-1/2 -translate-y-1/2 text-gray-200" fill="none" stroke="currentColor" stroke-dasharray="8 8" stroke-width="1.5" viewbox="0 0 200 200">
+<path d="M20,150 Q80,180 150,50"></path>
+</svg>
+</div>
+<!-- Floating Cards -->
+<div class="relative w-full h-full max-w-lg mx-auto">
+<!-- Apple Card -->
+<div class="absolute top-[15%] left-[5%] bg-white rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] p-6 flex items-center justify-between w-72 z-10 transition-transform hover:-translate-y-1">
+<div class="flex items-center space-x-4">
+<div class="w-12 h-12 bg-gray-50 rounded-2xl flex items-center justify-center">
+<svg class="w-6 h-6 text-gray-800" fill="currentColor" viewbox="0 0 24 24"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.15 2.95.92 3.78 2.29-3.21 1.88-2.54 6.38.64 7.63-.64 1.6-1.57 3.01-3.07 3.09zm-5.11-13.62c-.15-2.48 2.01-4.75 4.36-4.99.3 2.68-2.21 5.01-4.36 4.99z"></path></svg>
+</div>
+<div>
+<p class="text-base font-bold text-gray-900">Apple Inc</p>
+<p class="text-sm font-medium text-gray-400">AAPL</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-lg font-bold text-gray-900">$1,882.03</p>
+</div>
+</div>
+<!-- Microsoft Card -->
+<div class="absolute top-[45%] right-[5%] bg-white rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] p-6 flex items-center justify-between w-72 z-20 transition-transform hover:-translate-y-1">
+<div class="flex items-center space-x-4">
+<div class="w-12 h-12 bg-gray-50 rounded-2xl flex items-center justify-center">
+<svg class="w-6 h-6 text-blue-600" fill="currentColor" viewbox="0 0 24 24"><path d="M11.4 24H0V12.6h11.4V24zM24 24H12.6V12.6H24V24zM11.4 11.4H0V0h11.4v11.4zm12.6 0H12.6V0H24v11.4z"></path></svg>
+</div>
+<div>
+<p class="text-base font-bold text-gray-900">Microsoft</p>
+<p class="text-sm font-medium text-gray-400">MSFT</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-lg font-bold text-gray-900">$1,402.71</p>
+<p class="text-sm font-bold text-red-500 mt-0.5">-3.2%</p>
+</div>
+</div>
+<!-- Dropbox Card -->
+<div class="absolute bottom-[10%] left-[20%] bg-white rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] p-6 flex items-center justify-between w-72 z-30 transition-transform hover:-translate-y-1">
+<div class="flex items-center space-x-4">
+<div class="w-12 h-12 bg-gray-50 rounded-2xl flex items-center justify-center">
+<svg class="w-6 h-6 text-blue-500" fill="currentColor" viewbox="0 0 24 24"><path d="M6 1.807L0 5.61l6 3.805 6-3.805-6-3.803zm12 0l-6 3.803 6 3.805 6-3.805-6-3.803zM0 13.218l6 3.805 6-3.805-6-3.803-6 3.803zm18-3.803l-6 3.803 6 3.805 6-3.805-6-3.803zM6 18.39l6 3.803 6-3.803-6-3.805-6 3.805z"></path></svg>
+</div>
+<div>
+<p class="text-base font-bold text-gray-900">Dropbox Inc</p>
+<p class="text-sm font-medium text-gray-400">DBX</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-lg font-bold text-gray-900">$669.12</p>
+<p class="text-sm font-bold text-green-500 mt-0.5">+11.7%</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: DetailsSection -->
+<!-- BEGIN: CTA Section -->
+<section class="max-w-4xl mx-auto px-6 py-20 text-center">
+<h2 class="text-4xl font-bold mb-8">Get the App for Free <br/> and Start Now</h2>
+<button class="px-8 py-4 rounded-full bg-black text-white font-medium flex items-center space-x-2 hover:bg-gray-800 mx-auto">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.22-1.99 1.09-3.15-1.01.04-2.25.67-3 1.5-.66.72-1.24 1.91-1.08 3.05 1.1-.09 2.24-.59 2.99-1.4z"></path></svg>
+<span>Download App</span>
+</button>
+</section>
+<!-- END: CTA Section -->
+<!-- BEGIN: Footer -->
+<footer class="bg-black text-white py-16 px-6 mt-12 rounded-t-[40px] max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<!-- Brand -->
+<div class="col-span-1">
+<div class="flex items-center space-x-2 mb-4">
+<span class="text-xl font-bold tracking-tight">ProFinance</span><span class="w-2 h-2 rounded-full lime-bg"></span>
+</div>
+</div>
+<!-- Links Column 1 -->
+<div class="col-span-1">
+<h4 class="font-bold mb-4">Resources</h4>
+<ul class="space-y-3 text-sm text-gray-400">
+<li><a class="hover:text-white" href="#">Stocks &amp; Funds</a></li>
+<li><a class="hover:text-white" href="#">Learn</a></li>
+<li><a class="hover:text-white" href="#">Help &amp; Support</a></li>
+<li><a class="hover:text-white" href="#">Blog</a></li>
+</ul>
+</div>
+<!-- Links Column 2 -->
+<div class="col-span-1">
+<h4 class="font-bold mb-4">Company</h4>
+<ul class="space-y-3 text-sm text-gray-400">
+<li><a class="hover:text-white" href="#">About</a></li>
+<li><a class="hover:text-white" href="#">Careers</a></li>
+<li><a class="hover:text-white" href="#">Privacy</a></li>
+<li><a class="hover:text-white" href="#">Terms</a></li>
+</ul>
+</div>
+<!-- Newsletter -->
+<div class="col-span-1">
+<h4 class="font-bold mb-4">Subscribe to News</h4>
+<div class="flex border border-gray-700 rounded-full overflow-hidden p-1 bg-gray-900">
+<input class="bg-transparent border-none text-sm px-4 focus:ring-0 text-white w-full" placeholder="Your e-mail" type="email"/>
+<button class="bg-lime-400 text-black p-2 rounded-full w-10 h-10 flex items-center justify-center hover:bg-lime-500">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+<div class="flex space-x-4 mt-6 text-gray-400">
+<a class="hover:text-white" href="#"><svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"></path></svg></a>
+<a class="hover:text-white" href="#"><svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg></a>
+</div>
+</div>
+</div>
+</footer>
+<!-- END: Footer -->
+</body></html>
