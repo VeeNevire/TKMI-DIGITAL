@@ -7,12 +7,7 @@ import {
     Target,
 } from 'lucide-react';
 
-import {
-    Counter,
-    Reveal,
-    StaggerGroup,
-    StaggerItem,
-} from '@/lib/animation';
+import { Counter, Reveal, StaggerGroup, StaggerItem } from '@/lib/animation';
 
 type Module = {
     icon: React.ElementType;
@@ -70,7 +65,7 @@ export default function LandingDetails() {
                 <Reveal className="relative w-full md:w-1/2" y={30}>
                     <div className="relative z-10 flex h-64 w-full flex-col justify-end rounded-3xl bg-gray-900 p-8 text-white">
                         <div className="mb-4 text-right">
-                            <p className="text-xl font-bold text-lime-400">
+                            <p className="text-xl font-bold text-brand-lime">
                                 <Counter
                                     value={1.1225}
                                     decimals={4}
@@ -82,7 +77,7 @@ export default function LandingDetails() {
                             </p>
                         </div>
                         <svg
-                            className="h-24 w-full text-lime-400"
+                            className="h-24 w-full text-brand-lime"
                             fill="none"
                             preserveAspectRatio="none"
                             stroke="currentColor"
@@ -137,7 +132,7 @@ export default function LandingDetails() {
                                             {module.title}
                                         </p>
                                         {module.badge && (
-                                            <p className="mt-0.5 text-xs font-medium text-blue-600">
+                                            <p className="mt-0.5 text-xs font-medium text-brand-charcoal">
                                                 {module.badge}
                                             </p>
                                         )}

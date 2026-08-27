@@ -15,7 +15,7 @@ export default function Landing() {
         <>
             <Head title="Beranda" />
 
-            <div className="antialiased bg-[#f9f9f9] font-sans text-[#111827]">
+            <div className="bg-brand-off-white font-sans text-brand-charcoal antialiased">
                 <LandingHeader />
                 <LandingHero />
                 <LandingFeatures />

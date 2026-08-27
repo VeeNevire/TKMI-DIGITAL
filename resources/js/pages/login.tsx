@@ -44,14 +44,14 @@ export default function Login() {
 
             <div className="flex min-h-screen bg-[#f9f9f9]">
                 <aside className="relative hidden w-[55%] flex-col justify-between overflow-hidden bg-gray-900 p-12 lg:flex">
-                    <div className="shape-blob-1 absolute -top-24 -right-24 h-80 w-80 bg-lime-400/20" />
-                    <div className="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-blue-600/20 blur-3xl" />
+                    <div className="shape-blob-1 absolute -top-24 -right-24 h-80 w-80 bg-brand-lime/20" />
+                    <div className="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-emerald-600/20 blur-3xl" />
 
                     <div className="relative z-10 flex items-center space-x-2">
                         <span className="text-2xl font-bold tracking-tight text-white">
-                            TKMI <span className="text-lime-400">DIGITAL</span>
+                            TKMI <span className="text-brand-lime">DIGITAL</span>
                         </span>
-                        <span className="h-2 w-2 rounded-full bg-lime-400" />
+                        <span className="h-2 w-2 rounded-full bg-brand-lime" />
                     </div>
 
                     <div className="relative z-10 max-w-lg">
@@ -124,21 +124,23 @@ export default function Login() {
                 </aside>
 
                 <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-[#f9f9f9] px-6 py-12">
-                    <div className="shape-blob-1 absolute -top-16 -left-16 h-48 w-48 bg-lime-400/20" />
-                    <div className="absolute -right-20 -bottom-20 h-64 w-64 rounded-full bg-blue-600/10 blur-3xl" />
+                    <div className="shape-blob-1 absolute -top-16 -left-16 h-48 w-48 bg-brand-lime/20" />
+                    <div className="absolute -right-20 -bottom-20 h-64 w-64 rounded-full bg-brand-charcoal/10 blur-3xl" />
 
                     <Reveal className="relative z-10 w-full max-w-sm">
                         <div className="mb-10 flex items-center justify-center space-x-2 lg:hidden">
                             <span className="text-xl font-bold tracking-tight">
                                 TKMI{' '}
-                                <span className="text-blue-600">DIGITAL</span>
+                                <span className="text-brand-lime">
+                                    DIGITAL
+                                </span>
                             </span>
-                            <span className="h-2 w-2 rounded-full bg-lime-400" />
+                            <span className="h-2 w-2 rounded-full bg-brand-lime" />
                         </div>
 
                         {auth.user ? (
                             <div className="text-center">
-                                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gray-900 text-2xl font-bold text-lime-400">
+                                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gray-900 text-2xl font-bold text-brand-lime">
                                     {auth.user.name.charAt(0)}
                                 </div>
                                 <h1 className="font-jakarta text-2xl font-bold text-gray-900">
@@ -159,8 +161,8 @@ export default function Login() {
                         ) : (
                             <>
                                 <div className="mb-3 flex items-center gap-2">
-                                    <span className="h-px w-8 bg-blue-600" />
-                                    <span className="text-xs font-semibold tracking-widest text-blue-600 uppercase">
+                                    <span className="h-px w-8 bg-brand-charcoal" />
+                                    <span className="text-xs font-semibold tracking-widest text-brand-charcoal uppercase">
                                         Login
                                     </span>
                                 </div>
@@ -200,7 +202,7 @@ export default function Login() {
                                                 className={`w-full rounded-xl border bg-white py-3 pr-4 pl-11 text-sm shadow-sm transition outline-none focus:ring-2 ${
                                                     errors.email
                                                         ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
-                                                        : 'border-gray-200 focus:border-blue-500 focus:ring-blue-500/20'
+                                                        : 'border-gray-200 focus:border-emerald-500 focus:ring-emerald-500/20'
                                                 }`}
                                                 disabled={processing}
                                                 id="email"
@@ -250,7 +252,7 @@ export default function Login() {
                                                 className={`w-full rounded-xl border bg-white py-3 pr-12 pl-11 text-sm shadow-sm transition outline-none focus:ring-2 ${
                                                     errors.password
                                                         ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
-                                                        : 'border-gray-200 focus:border-blue-500 focus:ring-blue-500/20'
+                                                        : 'border-gray-200 focus:border-brand-charcoal focus:ring-brand-charcoal/20'
                                                 }`}
                                                 disabled={processing}
                                                 id="password"
@@ -306,7 +308,7 @@ export default function Login() {
                                     </div>
 
                                     <button
-                                        className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-blue-700 disabled:opacity-60"
+                                        className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-brand-lime px-6 py-3.5 text-sm font-medium text-charcoal shadow-sm transition-colors hover:bg-brand-lime/80 disabled:opacity-60"
                                         disabled={processing}
                                         type="submit"
                                     >
@@ -321,7 +323,7 @@ export default function Login() {
 
                         <p className="mt-8 text-center text-sm text-gray-500">
                             <Link
-                                className="inline-flex items-center gap-1.5 font-medium text-blue-600 hover:text-blue-700"
+                                className="inline-flex items-center gap-1.5 font-medium text-brand-charcoal hover:text-brand-charcoal/80"
                                 href="/"
                             >
                                 <ArrowLeft className="h-4 w-4" />

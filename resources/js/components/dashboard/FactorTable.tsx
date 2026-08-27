@@ -2,41 +2,51 @@ import { factors } from './dashboardData';
 
 function scoreColor(score: number) {
     if (score <= 1.25) {
-        return 'bg-green-100 text-green-700 dark:bg-green-500/15 dark:text-green-400';
+        return 'bg-dashboard-accent text-[#3b4d00]';
     }
 
     if (score <= 1.5) {
-        return 'bg-yellow-100 text-yellow-700 dark:bg-yellow-500/15 dark:text-yellow-400';
+        return 'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300';
     }
 
-    return 'bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-400';
+    return 'bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-300';
 }
 
 export default function FactorTable() {
     return (
         <table className="w-full text-sm">
             <thead>
-                <tr className="text-left text-xs tracking-wider text-gray-500 uppercase dark:text-gray-400">
-                    <th className="pb-3 font-medium">Faktor</th>
-                    <th className="pb-3 font-medium">Skor</th>
-                    <th className="pb-3 font-medium">Bobot</th>
+                <tr className="text-left text-[10px] tracking-[0.14em] text-dashboard-muted uppercase dark:text-white/55">
+                    <th className="pb-3 font-semibold">Faktor</th>
+                    <th className="w-16 pb-3 font-semibold">Skor</th>
+                    <th className="w-20 pb-3 text-right font-semibold">
+                        Bobot
+                    </th>
                 </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+            <tbody className="divide-y divide-dashboard-outline/30 dark:divide-white/10">
                 {factors.map((factor) => (
                     <tr key={factor.key}>
-                        <td className="py-3 font-medium text-gray-900 dark:text-gray-100">
+                        <td className="py-4 pr-4 text-xs font-semibold text-dashboard-ink dark:text-white">
                             {factor.label}
                         </td>
-                        <td className="py-3">
+                        <td className="py-4">
                             <span
-                                className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${scoreColor(factor.score)}`}
+                                className={`inline-block rounded-sm px-2 py-1 font-mono text-[10px] font-bold tabular-nums ${scoreColor(factor.score)}`}
                             >
                                 {factor.score.toFixed(2)}
                             </span>
                         </td>
-                        <td className="py-3 text-gray-500 dark:text-gray-400">
-                            {factor.weight}%
+                        <td className="py-4 text-right">
+                            <span className="font-mono text-xs font-semibold text-dashboard-muted tabular-nums dark:text-white/70">
+                                {factor.weight}%
+                            </span>
+                            <span className="mt-1.5 ml-auto block h-1 w-14 overflow-hidden rounded-full bg-dashboard-surface-highest dark:bg-white/10">
+                                <span
+                                    className="block h-full bg-dashboard-accent"
+                                    style={{ width: `${factor.weight}%` }}
+                                />
+                            </span>
                         </td>
                     </tr>
                 ))}

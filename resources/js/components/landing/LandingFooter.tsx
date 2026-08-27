@@ -25,9 +25,10 @@ export default function LandingFooter() {
                 <Reveal className="col-span-1">
                     <div className="mb-4 flex items-center space-x-2">
                         <span className="text-xl font-bold tracking-tight">
-                            TKMI <span className="text-lime-400">DIGITAL</span>
+                            TKMI{' '}
+                            <span className="text-brand-lime">DIGITAL</span>
                         </span>
-                        <span className="h-2 w-2 rounded-full bg-lime-400" />
+                        <span className="h-2 w-2 rounded-full bg-brand-lime" />
                     </div>
                     <p className="text-sm text-gray-400">
                         Enterprise Investment Manager Governance, Risk &
@@ -109,7 +110,7 @@ export default function LandingFooter() {
                             type="email"
                         />
                         <button
-                            className="flex h-10 w-10 items-center justify-center rounded-full bg-lime-400 p-2 text-black hover:bg-lime-500"
+                            className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-lime p-2 text-brand-charcoal hover:bg-brand-lime/90"
                             type="button"
                         >
                             <ArrowRight className="h-4 w-4" />

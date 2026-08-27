@@ -1,18 +1,24 @@
 import { Link, router, usePage } from '@inertiajs/react';
 import {
+    Bell,
     BrainCircuit,
     Calculator,
     FileSpreadsheet,
     LayoutDashboard,
     LogOut,
+    Mail,
     Menu,
     Moon,
+    Search,
     SlidersHorizontal,
     Sun,
     X,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
+
+import { destroy } from '@/actions/App/Http/Controllers/Auth/LoginController';
+import { index as dashboard } from '@/actions/App/Http/Controllers/DashboardController';
 
 import ThemeContext from './theme';
 
@@ -43,7 +49,7 @@ const menuGroups: MenuGroup[] = [
             {
                 icon: LayoutDashboard,
                 label: 'Executive Dashboard',
-                href: '/dashboard',
+                href: dashboard.url(),
             },
             { icon: FileSpreadsheet, label: 'Excel Data Import' },
             { icon: Calculator, label: 'Assessment & Calculation' },
@@ -88,36 +94,39 @@ export default function DashboardLayout({
     }, [dark]);
 
     function logout() {
-        router.post('/logout');
+        router.post(destroy.url());
     }
 
     return (
         <ThemeContext.Provider value={dark}>
-            <div className="flex min-h-screen bg-[#f9f9f9] text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+            <div className="min-h-screen overflow-x-hidden bg-dashboard-background text-dashboard-ink dark:bg-[#151c27] dark:text-[#ebf1ff]">
                 {sidebarOpen && (
-                    <div
-                        aria-hidden="true"
-                        className="fixed inset-0 z-30 bg-black/40 lg:hidden"
+                    <button
+                        aria-label="Tutup menu navigasi"
+                        className="fixed inset-0 z-30 cursor-default bg-black/50 backdrop-blur-[2px] lg:hidden"
                         onClick={() => setSidebarOpen(false)}
+                        type="button"
                     />
                 )}
 
                 <aside
-                    className={`fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 flex-col bg-gray-900 text-white transition-transform duration-300 lg:static lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}
+                    className={`fixed inset-y-0 left-0 z-40 flex w-60 shrink-0 flex-col border-r border-dashboard-outline bg-dashboard-background transition-transform duration-300 ease-out dark:border-white/15 dark:bg-[#2a313d] ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}
                 >
-                    <div className="flex items-center justify-between px-6 py-6">
+                    <div className="flex min-h-24 items-center justify-between px-6">
                         <Link
-                            className="flex items-center space-x-2"
-                            href="/dashboard"
+                            className="group flex items-center gap-3"
+                            href={dashboard()}
                         >
-                            <span className="text-lg font-bold tracking-tight text-white">
-                                TKMI <span className="text-lime-400">DIGITAL</span>
+                            <span className="flex h-8 w-8 items-center justify-center rounded-sm bg-black text-[10px] font-black text-white transition-transform duration-200 group-hover:-translate-y-0.5 dark:bg-white dark:text-black">
+                                TK
                             </span>
-                            <span className="h-2 w-2 rounded-full bg-lime-400" />
+                            <span className="text-lg font-bold tracking-tight text-dashboard-ink dark:text-white">
+                                TKMI Digital
+                            </span>
                         </Link>
                         <button
                             aria-label="Tutup menu"
-                            className="cursor-pointer text-gray-400 hover:text-white lg:hidden"
+                            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-sm text-dashboard-muted transition-colors hover:bg-dashboard-surface-low lg:hidden dark:text-white/60 dark:hover:bg-white/10"
                             onClick={() => setSidebarOpen(false)}
                             type="button"
                         >
@@ -125,33 +134,33 @@ export default function DashboardLayout({
                         </button>
                     </div>
 
-                    <nav className="flex-1 space-y-6 overflow-y-auto px-4 pb-6">
+                    <nav className="flex-1 space-y-6 overflow-y-auto py-2">
                         {menuGroups.map((group) => (
                             <div key={group.label}>
-                                <p className="mb-2 px-3 text-xs font-semibold tracking-widest text-gray-500 uppercase">
+                                <p className="mb-2 px-4 text-[10px] font-semibold tracking-[0.14em] text-dashboard-muted/60 uppercase dark:text-white/35">
                                     {group.label}
                                 </p>
-                                <div className="space-y-1">
+                                <div className="space-y-0.5">
                                     {group.items.map((item) =>
                                         item.href ? (
                                             <Link
-                                                className="flex cursor-pointer items-center gap-3 rounded-xl bg-lime-400 px-3 py-2.5 text-sm font-semibold text-gray-900 shadow-sm transition-colors hover:bg-lime-500"
+                                                className="relative flex cursor-pointer items-center gap-3 border-l-4 border-dashboard-accent bg-dashboard-surface-container px-4 py-3 text-xs font-bold text-dashboard-ink opacity-80 transition-colors hover:opacity-100 dark:bg-white/10 dark:text-white"
                                                 href={item.href}
                                                 key={item.label}
                                                 onClick={() =>
                                                     setSidebarOpen(false)
                                                 }
                                             >
-                                                <item.icon className="h-4 w-4" />
+                                                <item.icon className="h-5 w-5" />
                                                 {item.label}
                                             </Link>
                                         ) : (
                                             <span
-                                                className="flex cursor-not-allowed items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-gray-500 opacity-70"
+                                                className="flex cursor-not-allowed items-center gap-3 px-5 py-3 text-xs font-medium text-dashboard-muted/60 dark:text-white/35"
                                                 key={item.label}
                                                 title="Segera hadir"
                                             >
-                                                <item.icon className="h-4 w-4" />
+                                                <item.icon className="h-5 w-5" />
                                                 {item.label}
                                             </span>
                                         ),
@@ -160,59 +169,48 @@ export default function DashboardLayout({
                             </div>
                         ))}
                     </nav>
-
-                    <div className="border-t border-gray-800 p-4">
-                        <div className="flex items-center gap-3">
-                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lime-400 text-sm font-bold text-gray-900">
-                                {auth.user?.name.charAt(0)}
-                            </div>
-                            <div className="min-w-0">
-                                <p className="truncate text-sm font-medium text-white">
-                                    {auth.user?.name}
-                                </p>
-                                <p className="truncate text-xs text-gray-400">
-                                    {auth.user?.email}
-                                </p>
-                            </div>
-                            <button
-                                aria-label="Logout"
-                                className="ml-auto cursor-pointer rounded-lg p-2 text-gray-400 transition-colors hover:bg-gray-800 hover:text-white"
-                                onClick={logout}
-                                title="Logout"
-                                type="button"
-                            >
-                                <LogOut className="h-4 w-4" />
-                            </button>
-                        </div>
-                    </div>
                 </aside>
 
-                <div className="flex min-w-0 flex-1 flex-col">
-                    <header className="flex items-center gap-4 border-b border-gray-200 bg-white/80 px-6 py-4 backdrop-blur dark:border-gray-800 dark:bg-gray-900/80">
+                <div className="flex min-h-screen min-w-0 flex-col lg:ml-60">
+                    <header className="sticky top-0 z-20 flex h-20 items-center gap-4 border-b border-dashboard-outline/30 bg-dashboard-background px-4 sm:px-6 dark:border-white/10 dark:bg-[#2a313d]">
                         <button
                             aria-label="Buka menu"
-                            className="cursor-pointer rounded-lg p-2 text-gray-500 hover:bg-gray-100 lg:hidden dark:text-gray-400 dark:hover:bg-gray-800"
+                            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-sm border border-dashboard-outline/50 bg-white text-dashboard-muted transition-colors hover:bg-dashboard-surface-low lg:hidden dark:border-white/15 dark:bg-white/5 dark:text-white"
                             onClick={() => setSidebarOpen(true)}
                             type="button"
                         >
                             <Menu className="h-5 w-5" />
                         </button>
 
-                        <div className="min-w-0 flex-1">
-                            <h1 className="font-jakarta truncate text-xl font-bold text-gray-900 dark:text-white">
-                                {title}
-                            </h1>
-                            {subtitle && (
-                                <p className="truncate text-sm text-gray-500 dark:text-gray-400">
-                                    {subtitle}
-                                </p>
-                            )}
+                        <div className="relative hidden w-64 sm:block">
+                            <Search className="pointer-events-none absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 text-dashboard-muted" />
+                            <input
+                                aria-label="Cari"
+                                className="h-10 w-full rounded-sm border border-dashboard-outline/50 bg-white pr-4 pl-10 text-sm outline-none placeholder:text-dashboard-muted/70 focus:border-dashboard-outline focus:ring-0 dark:border-white/15 dark:bg-white/5 dark:text-white"
+                                placeholder="Search"
+                                type="search"
+                            />
                         </div>
 
-                        <div className="flex items-center gap-3">
+                        <div className="ml-auto flex items-center gap-1 sm:gap-2">
+                            <button
+                                aria-label="Pesan"
+                                className="flex h-10 w-10 items-center justify-center rounded-full text-dashboard-muted transition-colors hover:bg-dashboard-surface-low dark:text-white/70 dark:hover:bg-white/10"
+                                type="button"
+                            >
+                                <Mail className="h-5 w-5" />
+                            </button>
+                            <button
+                                aria-label="Notifikasi"
+                                className="relative flex h-10 w-10 items-center justify-center rounded-full text-dashboard-muted transition-colors hover:bg-dashboard-surface-low dark:text-white/70 dark:hover:bg-white/10"
+                                type="button"
+                            >
+                                <Bell className="h-5 w-5" />
+                                <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-red-600" />
+                            </button>
                             <select
                                 aria-label="Periode penilaian"
-                                className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200"
+                                className="hidden h-10 rounded-sm border border-dashboard-outline/50 bg-white px-3 text-xs font-semibold text-dashboard-ink outline-none focus:border-dashboard-outline focus:ring-0 md:block dark:border-white/15 dark:bg-white/5 dark:text-white"
                             >
                                 <option>Q3 2026</option>
                                 <option>Q2 2026</option>
@@ -224,7 +222,7 @@ export default function DashboardLayout({
                                         ? 'Aktifkan mode terang'
                                         : 'Aktifkan mode gelap'
                                 }
-                                className="cursor-pointer rounded-xl border border-gray-200 p-2.5 text-gray-500 transition-colors hover:bg-gray-100 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-800"
+                                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-dashboard-muted transition-colors hover:bg-dashboard-surface-low dark:text-white/70 dark:hover:bg-white/10"
                                 onClick={() => setDark((value) => !value)}
                                 type="button"
                             >
@@ -234,10 +232,58 @@ export default function DashboardLayout({
                                     <Moon className="h-5 w-5" />
                                 )}
                             </button>
+                            <div className="ml-1 flex items-center gap-3 border-l border-dashboard-outline/30 pl-3 sm:ml-2 sm:pl-4">
+                                <div className="hidden text-right md:block">
+                                    <p className="max-w-36 truncate text-xs font-semibold text-dashboard-ink dark:text-white">
+                                        {auth.user?.name}
+                                    </p>
+                                    <p className="max-w-36 truncate text-[11px] text-dashboard-muted dark:text-white/55">
+                                        {auth.user?.email}
+                                    </p>
+                                </div>
+                                <div className="flex h-10 w-10 items-center justify-center rounded-full border border-dashboard-outline/30 bg-dashboard-surface-container text-sm font-bold text-dashboard-ink dark:border-white/15 dark:bg-white/10 dark:text-white">
+                                    {auth.user?.name.charAt(0)}
+                                </div>
+                                <button
+                                    aria-label="Logout"
+                                    className="hidden h-10 w-10 cursor-pointer items-center justify-center rounded-full text-dashboard-muted transition-colors hover:bg-dashboard-surface-low hover:text-red-700 sm:flex dark:text-white/60 dark:hover:bg-white/10"
+                                    onClick={logout}
+                                    title="Logout"
+                                    type="button"
+                                >
+                                    <LogOut className="h-5 w-5" />
+                                </button>
+                            </div>
                         </div>
                     </header>
 
-                    <main className="mx-auto w-full max-w-7xl flex-1 p-6 lg:p-8">
+                    <main className="flex-1 p-4 pb-20 sm:p-6 sm:pb-20">
+                        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                            <div>
+                                <h1 className="text-2xl font-semibold tracking-[-0.02em] text-dashboard-ink sm:text-[32px] dark:text-white">
+                                    {title}
+                                </h1>
+                                {subtitle && (
+                                    <p className="mt-1 text-xs text-dashboard-muted dark:text-white/55">
+                                        {subtitle}
+                                    </p>
+                                )}
+                            </div>
+                            <div className="flex gap-3">
+                                <button
+                                    className="h-10 rounded-sm bg-black px-5 text-sm font-medium text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-black"
+                                    type="button"
+                                >
+                                    Import Data
+                                </button>
+                                <button
+                                    className="h-10 rounded-sm border border-dashboard-outline bg-white px-5 text-sm font-medium text-dashboard-ink transition-colors hover:bg-dashboard-surface-low dark:border-white/20 dark:bg-white/5 dark:text-white"
+                                    type="button"
+                                >
+                                    Assessment
+                                </button>
+                            </div>
+                        </div>
                         {children}
                     </main>
                 </div>

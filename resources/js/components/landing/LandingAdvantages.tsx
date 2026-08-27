@@ -52,14 +52,14 @@ export default function LandingAdvantages() {
                     {advantages.map((advantage) => (
                         <StaggerItem key={advantage.title}>
                             <h4 className="mb-2 flex items-center gap-2 text-lg font-bold">
-                                <advantage.icon className="h-6 w-6 text-blue-600" />
+                                <advantage.icon className="h-6 w-6 text-brand-charcoal" />
                                 {advantage.title}
                             </h4>
                             <p className="mb-4 text-sm text-gray-600">
                                 {advantage.desc}
                             </p>
                             <button
-                                className="rounded-full border border-gray-200 px-4 py-2 text-xs font-medium text-blue-600 hover:bg-blue-50"
+                                className="rounded-full border border-gray-200 px-4 py-2 text-xs font-medium text-brand-charcoal hover:bg-brand-lime/10"
                                 type="button"
                             >
                                 {advantage.button}

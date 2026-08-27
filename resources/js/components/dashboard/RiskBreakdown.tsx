@@ -1,3 +1,4 @@
+import { useReducedMotion } from 'motion/react';
 import {
     Bar,
     BarChart,
@@ -13,70 +14,87 @@ import { risks } from './dashboardData';
 import { useTheme } from './theme';
 
 function scoreColor(score: number) {
-    if (score <= 1.25) {
-        return '#22c55e';
+    if (score > 1.5) {
+        return '#ef4444';
     }
 
-    if (score <= 1.5) {
-        return '#eab308';
+    if (score > 1.25) {
+        return '#d97706';
     }
 
-    return '#ef4444';
+    return '#c8f253';
 }
 
 export default function RiskBreakdown() {
     const dark = useTheme();
-    const tick = dark ? '#9ca3af' : '#6b7280';
-    const label = dark ? '#e5e7eb' : '#374151';
-    const tooltipBg = dark ? '#111827' : '#ffffff';
-    const tooltipBorder = dark ? '#374151' : '#e5e7eb';
+    const shouldReduceMotion = useReducedMotion();
+    const tick = dark ? '#d1d5db' : '#4b5563';
+    const label = dark ? '#f3f4f6' : '#171a14';
+    const tooltipBg = dark ? '#171a14' : '#ffffff';
+    const tooltipBorder = dark ? '#ffffff1a' : '#171a1426';
 
     return (
-        <ResponsiveContainer width="100%" height={280}>
-            <BarChart
-                data={risks}
-                layout="vertical"
-                margin={{ top: 0, right: 40, left: 8, bottom: 0 }}
-            >
-                <XAxis domain={[0, 2]} hide type="number" />
-                <YAxis
-                    axisLine={false}
-                    dataKey="label"
-                    tick={{ fill: tick, fontSize: 12 }}
-                    tickLine={false}
-                    type="category"
-                    width={130}
-                />
-                <Tooltip
-                    contentStyle={{
-                        backgroundColor: tooltipBg,
-                        border: `1px solid ${tooltipBorder}`,
-                        borderRadius: 12,
-                        fontSize: 12,
-                    }}
-                    cursor={{ fill: dark ? '#1f2937' : '#f9fafb' }}
-                    formatter={(value) => [
-                        Number(value).toFixed(2),
-                        'Inherent Risk',
-                    ]}
-                    labelStyle={{ color: tick, fontWeight: 600 }}
-                />
-                <Bar barSize={18} dataKey="score" radius={[0, 8, 8, 0]}>
-                    {risks.map((risk) => (
-                        <Cell
-                            fill={scoreColor(risk.score)}
-                            key={risk.key}
-                        />
-                    ))}
-                    <LabelList
-                        dataKey="score"
-                        formatter={(value) => Number(value).toFixed(1)}
-                        fill={label}
-                        fontSize={12}
-                        position="right"
+        <div>
+            <div className="mb-3 flex items-center justify-between text-[10px] font-semibold tracking-wide text-gray-500 uppercase dark:text-gray-400">
+                <span>Highest exposure first</span>
+                <span>Score / 2.00</span>
+            </div>
+            <ResponsiveContainer width="100%" height={300}>
+                <BarChart
+                    accessibilityLayer
+                    data={risks}
+                    layout="vertical"
+                    margin={{ top: 0, right: 36, left: 0, bottom: 0 }}
+                >
+                    <XAxis domain={[0, 2]} hide type="number" />
+                    <YAxis
+                        axisLine={false}
+                        dataKey="label"
+                        tick={{ fill: tick, fontSize: 11 }}
+                        tickLine={false}
+                        type="category"
+                        width={118}
                     />
-                </Bar>
-            </BarChart>
-        </ResponsiveContainer>
+                    <Tooltip
+                        contentStyle={{
+                            backgroundColor: tooltipBg,
+                            border: `1px solid ${tooltipBorder}`,
+                            borderRadius: 4,
+                            boxShadow: 'none',
+                            fontSize: 12,
+                        }}
+                        cursor={{ fill: dark ? '#ffffff08' : '#171a1408' }}
+                        formatter={(value) => [
+                            Number(value).toFixed(2),
+                            'Inherent Risk',
+                        ]}
+                        labelStyle={{ color: tick, fontWeight: 600 }}
+                    />
+                    <Bar
+                        animationDuration={850}
+                        background={{ fill: dark ? '#ffffff0a' : '#171a140a' }}
+                        barSize={10}
+                        dataKey="score"
+                        isAnimationActive={!shouldReduceMotion}
+                        radius={[0, 2, 2, 0]}
+                    >
+                        {risks.map((risk) => (
+                            <Cell
+                                fill={scoreColor(risk.score)}
+                                key={risk.key}
+                            />
+                        ))}
+                        <LabelList
+                            dataKey="score"
+                            formatter={(value) => Number(value).toFixed(1)}
+                            fill={label}
+                            fontFamily="monospace"
+                            fontSize={11}
+                            position="right"
+                        />
+                    </Bar>
+                </BarChart>
+            </ResponsiveContainer>
+        </div>
     );
 }

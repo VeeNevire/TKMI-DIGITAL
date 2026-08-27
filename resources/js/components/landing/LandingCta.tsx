@@ -16,7 +16,7 @@ export default function LandingCta() {
                     <motion.a
                         whileHover={{ scale: 1.04 }}
                         whileTap={{ scale: 0.98 }}
-                        className="inline-flex items-center space-x-2 rounded-full bg-blue-600 px-8 py-4 font-medium text-white hover:bg-blue-700"
+                        className="inline-flex items-center space-x-2 rounded-full bg-brand-charcoal px-8 py-4 font-medium text-brand-off-white hover:bg-brand-charcoal/90"
                         href="#modules"
                     >
                         <Shield className="h-5 w-5" />

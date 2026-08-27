@@ -16,8 +16,8 @@ export default function LandingFeatures() {
                     <div className="relative flex h-64 flex-col justify-between overflow-hidden rounded-3xl bg-gray-100 p-10">
                         <div className="relative z-10 w-2/3">
                             <div className="mb-3 flex items-center gap-2">
-                                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100">
-                                    <Gauge className="h-5 w-5 text-blue-600" />
+                                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-lime/20">
+                                    <Gauge className="h-5 w-5 text-brand-charcoal" />
                                 </div>
                                 <h3 className="text-2xl font-bold">
                                     Risk Calculation Engine
@@ -29,7 +29,7 @@ export default function LandingFeatures() {
                                 TKMI — semua auditable.
                             </p>
                             <a
-                                className="flex items-center space-x-2 text-sm font-medium text-blue-600 hover:text-blue-700"
+                                className="flex items-center space-x-2 text-sm font-medium text-brand-charcoal hover:text-brand-charcoal/70"
                                 href="#modules"
                             >
                                 <span>Lihat Detail</span>
@@ -37,7 +37,7 @@ export default function LandingFeatures() {
                             </a>
                         </div>
                         <motion.div
-                            className="shape-blob-1 absolute right-0 bottom-0 h-32 w-32 translate-x-1/4 translate-y-1/4 bg-lime-400"
+                            className="shape-blob-1 absolute right-0 bottom-0 h-32 w-32 translate-x-1/4 translate-y-1/4 bg-brand-lime"
                             animate={{ rotate: 360 }}
                             transition={{
                                 duration: 18,
@@ -46,7 +46,7 @@ export default function LandingFeatures() {
                             }}
                         />
                         <motion.div
-                            className="absolute right-12 bottom-0 h-20 w-16 rounded-t-full bg-blue-600"
+                            className="absolute right-12 bottom-0 h-20 w-16 rounded-t-full bg-brand-charcoal"
                             animate={{ y: [0, -6, 0] }}
                             transition={{
                                 duration: 3,
@@ -82,14 +82,14 @@ export default function LandingFeatures() {
                         </div>
                         <div className="absolute top-1/2 right-8 flex h-32 w-32 -translate-y-1/2 items-center justify-center rounded-full border-8 border-gray-200">
                             <Rotate className="absolute h-full w-full">
-                                <div className="h-full w-full rounded-full border-8 border-lime-400 border-t-transparent border-r-transparent" />
+                                <div className="h-full w-full rounded-full border-8 border-brand-lime border-t-transparent border-r-transparent" />
                             </Rotate>
                             <Rotate
                                 className="absolute h-full w-full"
                                 duration={30}
                                 degrees={-360}
                             >
-                                <div className="h-full w-full rounded-full border-8 border-blue-600 border-r-transparent border-b-transparent border-l-transparent" />
+                                <div className="h-full w-full rounded-full border-8 border-brand-charcoal border-r-transparent border-b-transparent border-l-transparent" />
                             </Rotate>
                             <svg
                                 className="absolute h-16 w-16 text-black"

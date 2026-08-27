@@ -8,16 +8,16 @@ export type Kpi = {
     note: string;
 };
 
+export const compositeScore = {
+    value: 1.1225,
+    previous: 1.19,
+    threshold: 2,
+    watchLimit: 1.5,
+    rating: 'Peringkat 1',
+    status: 'Sehat',
+};
+
 export const kpis: Kpi[] = [
-    {
-        key: 'composite',
-        label: 'TKMI Composite Score',
-        value: 1.1225,
-        decimals: 4,
-        delta: '-0.07',
-        deltaType: 'down',
-        note: 'vs Q2 2026',
-    },
     {
         key: 'inherent',
         label: 'Inherent Risk',
@@ -39,9 +39,9 @@ export const kpis: Kpi[] = [
     {
         key: 'action',
         label: 'Action Plan',
-        value: 0,
+        value: 2,
         decimals: 0,
-        note: 'Tidak ada yang terbuka',
+        note: '1 melewati tenggat',
     },
 ];
 

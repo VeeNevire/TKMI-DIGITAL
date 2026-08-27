@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard - CapitalWise</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#e2e2e2",
+                        "inverse-surface": "#2a313d",
+                        "surface-variant": "#dce2f3",
+                        "on-secondary-container": "#546d00",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#cfc4c5",
+                        "outline": "#7e7576",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e7eefe",
+                        "on-tertiary-fixed-variant": "#444846",
+                        "surface-container-highest": "#dce2f3",
+                        "tertiary-fixed": "#e0e3e0",
+                        "on-surface-variant": "#4c4546",
+                        "background": "#f9f9ff",
+                        "surface-dim": "#d3daea",
+                        "on-background": "#151c27",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#181c1b",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#151c27",
+                        "tertiary": "#000000",
+                        "secondary-container": "#c8f253",
+                        "inverse-on-surface": "#ebf1ff",
+                        "on-tertiary-fixed": "#181c1b",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#161f00",
+                        "secondary-fixed": "#c8f253",
+                        "primary": "#000000",
+                        "primary-container": "#1b1b1b",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#c6c6c6",
+                        "on-primary-container": "#848484",
+                        "error": "#ba1a1a",
+                        "secondary": "#4f6600",
+                        "secondary-fixed-dim": "#acd539",
+                        "on-primary-fixed-variant": "#474747",
+                        "surface-bright": "#f9f9ff",
+                        "on-secondary-fixed-variant": "#3b4d00",
+                        "on-tertiary-container": "#818582",
+                        "surface": "#f9f9ff",
+                        "tertiary-fixed-dim": "#c4c7c5",
+                        "surface-container-high": "#e2e8f8",
+                        "surface-container-low": "#f0f3ff",
+                        "surface-tint": "#5e5e5e",
+                        "on-primary-fixed": "#1b1b1b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "1.5rem",
+                        "sidebar-width": "240px",
+                        "card-padding": "1.5rem",
+                        "container-padding": "2rem",
+                        "stack-lg": "1.5rem",
+                        "stack-sm": "0.5rem",
+                        "stack-md": "1rem"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "display-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "display-lg-mobile": ["24px", { "lineHeight": "30px", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar -->
+<nav class="w-[240px] h-screen fixed left-0 top-0 bg-surface dark:bg-inverse-surface border-r border-outline-variant dark:border-outline flex flex-col gap-2 py-6 z-50">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface dark:text-inverse-on-surface">CapitalWise</span>
+</div>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 bg-surface-container dark:bg-surface-container-highest text-on-surface dark:text-inverse-on-surface border-l-4 border-secondary font-bold text-label-md font-label-md opacity-80 duration-150" href="#">
+<span class="material-symbols-outlined text-on-surface">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-inverse-surface text-label-md font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined text-on-surface-variant">account_balance_wallet</span>
+                Investments
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-inverse-surface text-label-md font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined text-on-surface-variant">show_chart</span>
+                Market analysis
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-inverse-surface text-label-md font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined text-on-surface-variant">receipt_long</span>
+                Transactions
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-inverse-surface text-label-md font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined text-on-surface-variant">assessment</span>
+                Reports &amp; tax
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 ml-[240px] flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="h-20 w-full sticky top-0 z-40 bg-surface dark:bg-inverse-surface flex justify-between items-center px-gutter border-b border-outline-variant/30">
+<div class="flex items-center gap-4">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full h-10 pl-10 pr-4 rounded bg-surface-container-lowest border border-outline-variant/50 text-body-md focus:outline-none focus:border-outline-variant focus:ring-0 placeholder:text-on-surface-variant/70" placeholder="Search" type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">mail</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors relative">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-outline-variant/30">
+<div class="text-right">
+<div class="text-label-md font-label-md text-on-surface font-semibold">Lilia Cooper</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">lcooper@gmail.com</div>
+</div>
+<img alt="Lilia Cooper" class="w-10 h-10 rounded-full object-cover border border-outline-variant/30" data-alt="A small, professional circular avatar portrait of a modern corporate professional woman with short brown hair, wearing a dark blazer. The lighting is soft and flattering. High quality, realistic photographic style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1F76blmWlGye5NpFQk2Oj_iQFDRg3D99m-fhZcdUkzqNCbmj2-x6h6ZuQsAbdMHeq_6t9FiSeM6CplTFu5-iOMsz4N1gnhXVV31hAmvIScb6TMoaAew2eFLUPsqA1Etn-27NF9T1VnEO3J9_3B17KUwUhJ9cR7BT-IaWRbDFtak0mIfNe_saJ6g0QbPeqhe5BBzi75hEfvvk3g-aKSWJNXkpwK5Snv9QsBRT9W4CIYefZSZ4W751d"/>
+</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<main class="flex-1 p-gutter pb-24">
+<!-- Page Header -->
+<div class="flex items-center justify-between mb-8">
+<h1 class="text-display-lg font-display-lg text-on-surface">Dashboard</h1>
+<div class="flex gap-4">
+<button class="h-10 px-6 rounded bg-primary text-on-primary text-body-lg font-body-lg hover:opacity-90 transition-opacity">Invest</button>
+<button class="h-10 px-6 rounded bg-surface-container-lowest border border-outline-variant text-on-surface text-body-lg font-body-lg hover:bg-surface-container-low transition-colors">Statement</button>
+</div>
+</div>
+<!-- Top Cards Row -->
+<div class="grid grid-cols-4 gap-6 mb-6">
+<!-- Available Cash (Accent) -->
+<div class="bg-secondary-fixed rounded-lg p-card-padding flex flex-col justify-between h-[140px] shadow-sm">
+<div class="flex justify-between items-start">
+<span class="text-body-md font-body-md text-on-secondary-fixed-variant">Available cash</span>
+<span class="material-symbols-outlined text-on-secondary-fixed-variant">account_balance_wallet</span>
+</div>
+<div>
+<div class="text-display-lg font-display-lg text-on-secondary-fixed mb-1">$26,300.00</div>
+<div class="text-label-md font-label-md text-on-secondary-fixed-variant/80">Ready to invest</div>
+</div>
+</div>
+<!-- Total Net Worth -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-card-padding flex flex-col justify-between h-[140px] shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<span class="text-body-md font-body-md text-on-surface-variant">Total net worth</span>
+<span class="material-symbols-outlined text-on-surface-variant">account_balance</span>
+</div>
+<div>
+<div class="text-display-lg font-display-lg text-on-surface mb-2">$124,500.00</div>
+<div class="flex items-center gap-2">
+<span class="flex items-center text-label-sm font-label-sm text-secondary gap-1 px-1.5 py-0.5 bg-secondary/10 rounded">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> +2.4%
+                            </span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">vs last month</span>
+</div>
+</div>
+</div>
+<!-- Invested Capital -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-card-padding flex flex-col justify-between h-[140px] shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<span class="text-body-md font-body-md text-on-surface-variant">Invested capital</span>
+<span class="material-symbols-outlined text-on-surface-variant">work</span>
+</div>
+<div>
+<div class="text-display-lg font-display-lg text-on-surface mb-2">$98,200.00</div>
+<div class="flex items-center gap-2">
+<span class="flex items-center text-label-sm font-label-sm text-error gap-1 px-1.5 py-0.5 bg-error/10 rounded">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span> -1.8%
+                            </span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">vs last month</span>
+</div>
+</div>
+</div>
+<!-- Total Profit -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-card-padding flex flex-col justify-between h-[140px] shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<span class="text-body-md font-body-md text-on-surface-variant">Total Profit (YTD)</span>
+<span class="material-symbols-outlined text-on-surface-variant">trending_up</span>
+</div>
+<div>
+<div class="text-display-lg font-display-lg text-on-surface mb-2">+$14,250.00</div>
+<div class="flex items-center gap-2">
+<span class="flex items-center text-label-sm font-label-sm text-secondary gap-1 px-1.5 py-0.5 bg-secondary/10 rounded">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> +4.4%
+                            </span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">year-to-Date</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Middle Row -->
+<div class="grid grid-cols-12 gap-6 mb-6">
+<!-- Balance Chart (Col 4) -->
+<div class="col-span-4 bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-card-padding shadow-sm">
+<div class="flex justify-between items-start mb-6">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Balance</h3>
+<span class="flex items-center text-label-sm font-label-sm text-secondary gap-1 px-1.5 py-0.5 bg-secondary/10 rounded">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> +3.2%
+                        </span>
+</div>
+<div class="flex items-center gap-2 mb-6">
+<span class="text-display-lg font-display-lg text-on-surface">$80,300</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-on-surface">visibility_off</span>
+</div>
+<div class="flex gap-4 mb-8">
+<button class="flex-1 h-10 flex items-center justify-center gap-2 rounded bg-surface-container-lowest border border-outline-variant text-on-surface text-body-md font-body-md hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">arrow_downward</span> Deposit
+                        </button>
+<button class="flex-1 h-10 flex items-center justify-center gap-2 rounded bg-surface-container-lowest border border-outline-variant text-on-surface text-body-md font-body-md hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span> Withdraw
+                        </button>
+</div>
+<div class="space-y-3">
+<div class="flex items-center p-3 rounded bg-surface-container-low/50">
+<div class="w-8 h-8 rounded-full bg-surface border border-outline-variant/30 flex items-center justify-center mr-3">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">monetization_on</span>
+</div>
+<div class="flex-1">
+<div class="text-body-md font-body-md text-on-surface-variant">Passive income</div>
+</div>
+<div class="text-body-md font-body-md font-medium text-on-surface">+$1,240</div>
+</div>
+<div class="flex items-center p-3 rounded bg-surface-container-low/50">
+<div class="w-8 h-8 rounded-full bg-surface border border-outline-variant/30 flex items-center justify-center mr-3">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">work</span>
+</div>
+<div class="flex-1">
+<div class="text-body-md font-body-md text-on-surface-variant">Invested</div>
+</div>
+<div class="text-body-md font-body-md font-medium text-on-surface">$65,000</div>
+</div>
+<div class="flex items-center p-3 rounded bg-surface-container-low/50">
+<div class="w-8 h-8 rounded-full bg-surface border border-outline-variant/30 flex items-center justify-center mr-3">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">lock</span>
+</div>
+<div class="flex-1">
+<div class="text-body-md font-body-md text-on-surface-variant">Locked staking</div>
+</div>
+<div class="text-body-md font-body-md font-medium text-on-surface">$14,060</div>
+</div>
+</div>
+</div>
+<!-- Market Movers (Col 4) -->
+<div class="col-span-4 bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-card-padding shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Market movers</h3>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between p-3 rounded hover:bg-surface-container-low transition-colors cursor-pointer border border-transparent hover:border-outline-variant/30">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-[14px]">₿</div>
+<div>
+<div class="text-body-md font-body-md text-on-surface">Bitcoin (BTC)</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">Crypto</div>
+</div>
+</div>
+<span class="flex items-center text-label-sm font-label-sm text-secondary gap-1">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> +3.2%
+                            </span>
+</div>
+<div class="flex items-center justify-between p-3 rounded hover:bg-surface-container-low transition-colors cursor-pointer border border-transparent hover:border-outline-variant/30">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-[14px]">N</div>
+<div>
+<div class="text-body-md font-body-md text-on-surface">Nano (NANO)</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">Commodity</div>
+</div>
+</div>
+<span class="flex items-center text-label-sm font-label-sm text-secondary gap-1">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> +0.2%
+                            </span>
+</div>
+<div class="flex items-center justify-between p-3 rounded hover:bg-surface-container-low transition-colors cursor-pointer border border-transparent hover:border-outline-variant/30">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-[14px]">Ξ</div>
+<div>
+<div class="text-body-md font-body-md text-on-surface">Ethereum (ETH)</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">Crypto</div>
+</div>
+</div>
+<span class="flex items-center text-label-sm font-label-sm text-error gap-1">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span> -0.8%
+                            </span>
+</div>
+<div class="flex items-center justify-between p-3 rounded hover:bg-surface-container-low transition-colors cursor-pointer border border-transparent hover:border-outline-variant/30">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-[14px]">₮</div>
+<div>
+<div class="text-body-md font-body-md text-on-surface">Tether (USDT)</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">Stock</div>
+</div>
+</div>
+<span class="flex items-center text-label-sm font-label-sm text-secondary gap-1">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> +1.5%
+                            </span>
+</div>
+<div class="flex items-center justify-between p-3 rounded hover:bg-surface-container-low transition-colors cursor-pointer border border-transparent hover:border-outline-variant/30">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-[14px]">G</div>
+<div>
+<div class="text-body-md font-body-md text-on-surface">Gold ETF</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">Crypto</div>
+</div>
+</div>
+<span class="flex items-center text-label-sm font-label-sm text-error gap-1">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span> -3.2%
+                            </span>
+</div>
+</div>
+</div>
+<!-- Portfolio Allocation (Col 4) -->
+<div class="col-span-4 bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-card-padding shadow-sm flex flex-col">
+<div class="flex justify-between items-center mb-8">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Portfolio allocation</h3>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</div>
+<div class="flex-1 relative flex items-center justify-center min-h-[200px]">
+<!-- Simplified Doughnut Visual -->
+<div class="relative w-48 h-48 rounded-full border-[24px] border-surface-container-highest flex items-center justify-center">
+<!-- Overlay arc for primary color -->
+<div class="absolute inset-[-24px] rounded-full border-[24px] border-transparent border-t-secondary-fixed border-r-secondary-fixed rotate-45"></div>
+<!-- Inner Text -->
+<div class="text-center z-10">
+<div class="text-headline-md font-headline-md text-on-surface">$124.5k</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">Total assets</div>
+</div>
+<!-- Percentage Labels (Absolute positioning) -->
+<div class="absolute -right-2 top-1/4 bg-surface-container-lowest border border-outline-variant/30 px-2 py-1 rounded text-label-sm font-label-sm shadow-sm z-20">58%</div>
+<div class="absolute -left-6 top-1/4 bg-surface-container-lowest border border-outline-variant/30 px-2 py-1 rounded text-label-sm font-label-sm shadow-sm z-20">25%</div>
+<div class="absolute bottom-2 left-4 bg-surface-container-lowest border border-outline-variant/30 px-2 py-1 rounded text-label-sm font-label-sm shadow-sm z-20">17%</div>
+</div>
+</div>
+<div class="flex justify-between mt-8 border-t border-outline-variant/30 pt-6">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<div class="w-3 h-3 rounded-sm bg-secondary-fixed"></div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Stocks</span>
+</div>
+<div class="text-body-lg font-body-lg text-on-surface font-semibold">$68,475</div>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<div class="w-3 h-3 rounded-sm bg-outline-variant"></div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Crypto</span>
+</div>
+<div class="text-body-lg font-body-lg text-on-surface font-semibold">$37,350</div>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<div class="w-3 h-3 rounded-sm bg-surface-container-highest"></div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Bonds</span>
+</div>
+<div class="text-body-lg font-body-lg text-on-surface font-semibold">$12,450</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Row -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Monthly Dividends (Col 6) -->
+<div class="col-span-6 bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-card-padding shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Monthly dividends</h3>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</div>
+<div class="flex justify-between items-center mb-8">
+<div class="flex bg-surface-container-low p-1 rounded-lg">
+<button class="px-4 py-1.5 text-label-md font-label-md text-on-surface-variant rounded">Year</button>
+<button class="px-4 py-1.5 text-label-md font-label-md text-on-surface bg-surface-container-lowest rounded shadow-sm font-medium">Month</button>
+<button class="px-4 py-1.5 text-label-md font-label-md text-on-surface-variant rounded">Week</button>
+<button class="px-4 py-1.5 text-label-md font-label-md text-on-surface-variant rounded">Day</button>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-sm bg-outline-variant/50"></div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Interest</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-sm bg-secondary-fixed"></div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Dividends</span>
+</div>
+</div>
+</div>
+<!-- Fake Bar Chart -->
+<div class="h-48 relative flex items-end gap-6 justify-between px-4 border-l border-b border-outline-variant/30 pb-0">
+<!-- Y-axis labels -->
+<div class="absolute -left-8 top-0 text-label-sm font-label-sm text-on-surface-variant h-full flex flex-col justify-between">
+<span>$120</span>
+<span>$100</span>
+<span>$80</span>
+<span>$60</span>
+<span>$40</span>
+</div>
+<!-- Grid lines -->
+<div class="absolute left-0 top-0 w-full h-full flex flex-col justify-between pointer-events-none">
+<div class="w-full border-b border-outline-variant/20"></div>
+<div class="w-full border-b border-outline-variant/20"></div>
+<div class="w-full border-b border-outline-variant/20"></div>
+<div class="w-full border-b border-outline-variant/20"></div>
+<div class="w-full border-b border-outline-variant/20"></div>
+</div>
+<!-- Bars -->
+<div class="flex gap-1 items-end h-full z-10 w-12">
+<div class="w-4 bg-outline-variant/50 rounded-t h-[40%]"></div>
+<div class="w-4 bg-secondary-fixed rounded-t h-[80%]"></div>
+</div>
+<div class="flex gap-1 items-end h-full z-10 w-12">
+<div class="w-4 bg-outline-variant/50 rounded-t h-[20%]"></div>
+<div class="w-4 bg-secondary-fixed rounded-t h-[30%]"></div>
+</div>
+<div class="flex gap-1 items-end h-full z-10 w-12">
+<div class="w-4 bg-outline-variant/50 rounded-t h-[60%]"></div>
+<div class="w-4 bg-secondary-fixed rounded-t h-[40%]"></div>
+</div>
+<div class="flex gap-1 items-end h-full z-10 w-12">
+<div class="w-4 bg-outline-variant/50 rounded-t h-[30%]"></div>
+<div class="w-4 bg-secondary-fixed rounded-t h-[50%]"></div>
+</div>
+<div class="flex gap-1 items-end h-full z-10 w-12">
+<div class="w-4 bg-outline-variant/50 rounded-t h-[45%]"></div>
+<div class="w-4 bg-secondary-fixed rounded-t h-[90%]"></div>
+</div>
+</div>
+</div>
+<!-- Portfolio Performance (Col 6) -->
+<div class="col-span-6 bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-card-padding shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Portfolio performance</h3>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</div>
+<div class="flex justify-between items-center mb-8">
+<div class="flex bg-surface-container-low p-1 rounded-lg">
+<button class="px-4 py-1.5 text-label-md font-label-md text-on-surface-variant rounded">Year</button>
+<button class="px-4 py-1.5 text-label-md font-label-md text-on-surface bg-surface-container-lowest rounded shadow-sm font-medium">Month</button>
+<button class="px-4 py-1.5 text-label-md font-label-md text-on-surface-variant rounded">Week</button>
+<button class="px-4 py-1.5 text-label-md font-label-md text-on-surface-variant rounded">Day</button>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-sm bg-secondary-fixed"></div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">My portfolio</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-sm bg-outline-variant/50"></div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">S&amp;P 500</span>
+</div>
+</div>
+</div>
+<!-- Fake Line Chart Area -->
+<div class="h-48 relative flex items-end border-l border-b border-outline-variant/30">
+<!-- Y-axis labels -->
+<div class="absolute -left-10 top-0 text-label-sm font-label-sm text-on-surface-variant h-full flex flex-col justify-between">
+<span>$250</span>
+<span>$200</span>
+<span>$150</span>
+<span>$100</span>
+</div>
+<!-- Grid lines -->
+<div class="absolute left-0 top-0 w-full h-full flex flex-col justify-between pointer-events-none">
+<div class="w-full border-b border-outline-variant/20"></div>
+<div class="w-full border-b border-outline-variant/20"></div>
+<div class="w-full border-b border-outline-variant/20"></div>
+<div class="w-full border-b border-outline-variant/20"></div>
+</div>
+<!-- Area SVG placeholder -->
+<div class="w-full h-full relative overflow-hidden z-10">
+<!-- Abstract curves representing lines, using simple SVG -->
+<svg class="w-full h-full absolute bottom-0 left-0" preserveaspectratio="none" viewbox="0 0 100 100">
+<path d="M0,80 Q20,60 40,70 T80,40 T100,20 L100,100 L0,100 Z" fill="rgba(200, 242, 83, 0.15)"></path>
+<path d="M0,80 Q20,60 40,70 T80,40 T100,20" fill="none" stroke="#c8f253" stroke-width="2"></path>
+<path d="M0,90 Q30,85 50,75 T90,65 T100,55 L100,100 L0,100 Z" fill="rgba(207, 196, 197, 0.1)"></path>
+<path d="M0,90 Q30,85 50,75 T90,65 T100,55" fill="none" stroke="#cfc4c5" stroke-dasharray="4,4" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
