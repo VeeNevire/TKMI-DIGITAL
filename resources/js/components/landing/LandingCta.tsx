@@ -1,37 +1,52 @@
-import { ArrowRight, Shield } from 'lucide-react';
-import { motion } from 'motion/react';
+import { ArrowRight, ShieldCheck } from 'lucide-react';
 
 import { Reveal } from '@/lib/animation';
+import { login } from '@/routes';
+
+import { ClayButton, ClayCard, ClayShape } from './Clay';
 
 export default function LandingCta() {
     return (
-        <section className="mx-auto max-w-4xl px-6 py-20 text-center" id="cta">
+        <section
+            className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24"
+            id="cta"
+        >
             <Reveal>
-                <h2 className="mb-8 text-4xl font-bold">
-                    Ready to Transform Your <br /> Risk Governance?
-                </h2>
-            </Reveal>
-            <Reveal delay={0.15} y={16}>
-                <div className="flex flex-col items-center justify-center gap-4 md:flex-row">
-                    <motion.a
-                        whileHover={{ scale: 1.04 }}
-                        whileTap={{ scale: 0.98 }}
-                        className="inline-flex items-center space-x-2 rounded-full bg-brand-charcoal px-8 py-4 font-medium text-brand-off-white hover:bg-brand-charcoal/90"
-                        href="#modules"
-                    >
-                        <Shield className="h-5 w-5" />
-                        <span>Explore Modules</span>
-                    </motion.a>
-                    <motion.a
-                        whileHover={{ scale: 1.04 }}
-                        whileTap={{ scale: 0.98 }}
-                        className="inline-flex items-center space-x-2 rounded-full border-2 border-gray-300 px-8 py-4 font-medium text-gray-700 hover:bg-gray-50"
-                        href="/login"
-                    >
-                        <span>Log In to Dashboard</span>
-                        <ArrowRight className="h-5 w-5" />
-                    </motion.a>
-                </div>
+                <ClayCard
+                    className="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-clay-sage to-brand-lime/60 px-6 py-14 text-center sm:px-10 md:py-20"
+                    lift={false}
+                >
+                    <ClayShape
+                        className="absolute -top-7 -left-5 hidden h-24 w-24 sm:block"
+                        duration={9}
+                        shape="cube"
+                    />
+                    <ClayShape
+                        className="absolute -right-6 -bottom-9 hidden h-28 w-28 sm:block"
+                        duration={8}
+                        shape="ring"
+                    />
+                    <span className="clay-surface-sm relative mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-clay-surface">
+                        <ShieldCheck className="h-7 w-7" />
+                    </span>
+                    <h2 className="mx-auto mt-7 max-w-3xl text-4xl leading-tight font-bold tracking-[0] md:text-5xl">
+                        Bangun analisis perusahaan yang lebih tertib dan dapat
+                        dipercaya.
+                    </h2>
+                    <p className="relative mx-auto mt-5 max-w-2xl text-lg leading-8 text-clay-olive">
+                        Masuk ke sistem untuk mulai mengelola data, penilaian,
+                        dan tindak lanjut dalam satu platform.
+                    </p>
+                    <div className="relative mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+                        <ClayButton href={login.url()} inertia>
+                            Masuk ke Sistem
+                            <ArrowRight className="h-5 w-5" />
+                        </ClayButton>
+                        <ClayButton href="#modules" variant="secondary">
+                            Pelajari Modul
+                        </ClayButton>
+                    </div>
+                </ClayCard>
             </Reveal>
         </section>
     );

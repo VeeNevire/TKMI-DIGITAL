@@ -16,7 +16,7 @@ test('users can authenticate using the login screen', function () {
 
     $this->assertAuthenticatedAs($user);
 
-    $response->assertRedirect(route('home'));
+    $response->assertRedirect(route('dashboard'));
 });
 
 test('users cannot authenticate with invalid credentials', function () {

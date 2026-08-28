@@ -22,15 +22,15 @@ function scoreColor(score: number) {
         return '#d97706';
     }
 
-    return '#c8f253';
+    return '#c7ef47';
 }
 
-export default function RiskBreakdown() {
+export default function RiskBreakdown({ items }: { items?: { key: string; label: string; score: number }[] }) {
     const dark = useTheme();
     const shouldReduceMotion = useReducedMotion();
     const tick = dark ? '#d1d5db' : '#4b5563';
     const label = dark ? '#f3f4f6' : '#171a14';
-    const tooltipBg = dark ? '#171a14' : '#ffffff';
+    const tooltipBg = dark ? '#22271f' : '#f8f7f1';
     const tooltipBorder = dark ? '#ffffff1a' : '#171a1426';
 
     return (
@@ -42,7 +42,7 @@ export default function RiskBreakdown() {
             <ResponsiveContainer width="100%" height={300}>
                 <BarChart
                     accessibilityLayer
-                    data={risks}
+                    data={items ?? risks}
                     layout="vertical"
                     margin={{ top: 0, right: 36, left: 0, bottom: 0 }}
                 >
@@ -59,8 +59,8 @@ export default function RiskBreakdown() {
                         contentStyle={{
                             backgroundColor: tooltipBg,
                             border: `1px solid ${tooltipBorder}`,
-                            borderRadius: 4,
-                            boxShadow: 'none',
+                            borderRadius: 12,
+                            boxShadow: '5px 6px 14px rgba(39,43,33,0.14)',
                             fontSize: 12,
                         }}
                         cursor={{ fill: dark ? '#ffffff08' : '#171a1408' }}
@@ -76,9 +76,9 @@ export default function RiskBreakdown() {
                         barSize={10}
                         dataKey="score"
                         isAnimationActive={!shouldReduceMotion}
-                        radius={[0, 2, 2, 0]}
+                        radius={[0, 8, 8, 0]}
                     >
-                        {risks.map((risk) => (
+                        {(items ?? risks).map((risk) => (
                             <Cell
                                 fill={scoreColor(risk.score)}
                                 key={risk.key}

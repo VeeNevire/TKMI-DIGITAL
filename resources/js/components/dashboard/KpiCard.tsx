@@ -1,5 +1,15 @@
 import type { Kpi } from './dashboardData';
 
+type KpiCardProps = Omit<Kpi, 'key'> & {
+    tone?: 'surface' | 'cream' | 'sage';
+};
+
+const toneClass = {
+    surface: 'bg-dashboard-surface',
+    cream: 'bg-dashboard-surface-low',
+    sage: 'bg-dashboard-surface-container',
+};
+
 const deltaColor = {
     up: 'bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400',
     down: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400',
@@ -14,9 +24,12 @@ export default function KpiCard({
     delta,
     deltaType = 'neutral',
     note,
-}: Kpi) {
+    tone = 'surface',
+}: KpiCardProps) {
     return (
-        <div className="flex h-[140px] min-w-0 flex-col justify-between rounded-lg border border-dashboard-outline/30 bg-white p-6 shadow-sm transition-shadow hover:shadow-md dark:border-white/10 dark:bg-white/[0.045]">
+        <div
+            className={`dashboard-clay flex h-[148px] min-w-0 flex-col justify-between rounded-[24px] p-6 transition-transform duration-300 hover:-translate-y-1 dark:bg-[#22271f] ${toneClass[tone]}`}
+        >
             <p className="text-sm text-dashboard-muted dark:text-white/60">
                 {label}
             </p>

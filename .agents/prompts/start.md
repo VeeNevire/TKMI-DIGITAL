@@ -1,0 +1,1 @@
+Kamu adalah seorang senior software engineer bantu saya untuk menyamakan alur aplikasi yang ada ke dalam projek tkmi digital ini. Alur utama atau aplikasi utama ada di halaman .prd/TKMI lalu anda bisa analisa proyek atau aplikasi tersebut dan bisa berdiskusi dengan saya untuk melanjutkan aplikasi ini atau projek ini.

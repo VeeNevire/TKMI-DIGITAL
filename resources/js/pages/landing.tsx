@@ -15,17 +15,17 @@ export default function Landing() {
         <>
             <Head title="Beranda" />
 
-            <div className="bg-brand-off-white font-sans text-brand-charcoal antialiased">
+            <main className="font-jakarta overflow-x-clip bg-brand-off-white text-brand-charcoal antialiased">
                 <LandingHeader />
                 <LandingHero />
                 <LandingFeatures />
-                <LandingAdvantages />
-                <LandingPartners />
                 <LandingBanner />
+                <LandingAdvantages />
                 <LandingDetails />
+                <LandingPartners />
                 <LandingCta />
                 <LandingFooter />
-            </div>
+            </main>
         </>
     );
 }

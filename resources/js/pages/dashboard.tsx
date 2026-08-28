@@ -24,15 +24,25 @@ import { Reveal, StaggerGroup, StaggerItem } from '@/lib/animation';
 
 const alertColor = {
     'On Track':
-        'border-sky-200 bg-sky-50 text-sky-800 dark:border-sky-500/20 dark:bg-sky-500/10 dark:text-sky-300',
+        'bg-dashboard-surface-container text-[#47502f] dark:bg-dashboard-accent/10 dark:text-dashboard-accent',
     Overdue:
         'border-red-200 bg-red-50 text-red-800 dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-300',
     Completed:
         'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-300',
 };
 
-export default function Dashboard() {
+type DashboardProps = {
+    dashboard?: {
+        assessment?: { id: number; status: string; period_name?: string; score: number | null; rating: string | null } | null;
+        risks?: { code: string; name: string; score: number | null }[];
+    };
+};
+
+export default function Dashboard({ dashboard }: DashboardProps) {
     const openAlerts = alerts.filter((alert) => alert.status !== 'Completed');
+    const liveScore = dashboard?.assessment?.score ?? compositeScore.value;
+    const liveRating = dashboard?.assessment?.rating ?? compositeScore.rating;
+    const liveRisks = dashboard?.risks?.map((risk) => ({ key: risk.code, label: risk.name, score: Number(risk.score ?? 0) }));
 
     return (
         <>
@@ -47,7 +57,7 @@ export default function Dashboard() {
                     staggerDelay={0.07}
                 >
                     <StaggerItem>
-                        <div className="flex h-[140px] flex-col justify-between rounded-lg bg-dashboard-accent p-6 shadow-sm">
+                        <div className="dashboard-clay flex h-[148px] flex-col justify-between rounded-[24px] bg-dashboard-accent p-6 transition-transform duration-300 hover:-translate-y-1">
                             <div className="flex items-start justify-between gap-4 text-[#3b4d00]">
                                 <span className="text-sm">
                                     TKMI Composite Score
@@ -56,26 +66,38 @@ export default function Dashboard() {
                             </div>
                             <div>
                                 <div className="font-mono text-3xl font-semibold tracking-[-0.02em] text-[#161f00] tabular-nums">
-                                    {compositeScore.value.toFixed(4)}
+                                    {liveScore.toFixed(4)}
                                 </div>
                                 <div className="mt-1 text-[11px] font-medium text-[#3b4d00]">
-                                    {compositeScore.rating} ·{' '}
-                                    {compositeScore.status}
+                                    {liveRating} · {dashboard?.assessment?.status ?? compositeScore.status}
                                 </div>
                             </div>
                         </div>
                     </StaggerItem>
-                    {kpis.map(({ key, ...kpi }) => (
+                    {kpis.map(({ key, ...kpi }, index) => (
                         <StaggerItem key={key}>
-                            <KpiCard {...kpi} />
+                            <KpiCard
+                                {...kpi}
+                                tone={
+                                    index === 0
+                                        ? 'sage'
+                                        : index === 1
+                                          ? 'cream'
+                                          : 'surface'
+                                }
+                            />
                         </StaggerItem>
                     ))}
                 </StaggerGroup>
 
                 <div className="mt-6 grid gap-6 xl:grid-cols-12">
                     <Reveal className="xl:col-span-4" duration={0.45} y={12}>
-                        <Card className="h-full" title="Composite score">
-                            <GaugeChart />
+                        <Card
+                            className="h-full"
+                            title="Composite score"
+                            tone="sage"
+                        >
+                            <GaugeChart score={liveScore} />
                         </Card>
                     </Reveal>
                     <Reveal
@@ -84,8 +106,12 @@ export default function Dashboard() {
                         duration={0.45}
                         y={12}
                     >
-                        <Card className="h-full" title="Risk Exposure Ranking">
-                            <RiskBreakdown />
+                        <Card
+                            className="h-full"
+                            title="Risk Exposure Ranking"
+                            tone="cream"
+                        >
+                            <RiskBreakdown items={liveRisks} />
                         </Card>
                     </Reveal>
 
@@ -107,6 +133,7 @@ export default function Dashboard() {
                             badge="Q3 2025 – Q3 2026"
                             className="h-full"
                             title="Composite Score Trend"
+                            tone="cream"
                         >
                             <TrendChart />
                         </Card>
@@ -121,15 +148,16 @@ export default function Dashboard() {
                             badge={`${openAlerts.length} OPEN`}
                             className="h-full"
                             title="Action Plan Register"
+                            tone="sage"
                         >
                             <div className="space-y-2">
                                 {alerts.map((alert) => (
                                     <div
-                                        className="group flex items-center justify-between gap-3 rounded-md border border-transparent p-3 transition-colors hover:border-dashboard-outline/30 hover:bg-dashboard-surface-low"
+                                        className="dashboard-clay-inset group flex items-center justify-between gap-3 rounded-2xl bg-dashboard-surface-low/65 p-3 transition-transform hover:-translate-y-0.5 dark:bg-black/10"
                                         key={alert.key}
                                     >
                                         <div className="flex min-w-0 items-center gap-3">
-                                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black/5 dark:bg-white/10">
+                                            <div className="dashboard-clay flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-dashboard-surface dark:bg-white/5">
                                                 {alert.status === 'Overdue' ? (
                                                     <ArrowDown className="h-4 w-4 text-red-700 dark:text-red-400" />
                                                 ) : alert.status ===

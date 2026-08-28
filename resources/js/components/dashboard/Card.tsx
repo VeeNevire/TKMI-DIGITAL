@@ -5,6 +5,13 @@ type CardProps = {
     className?: string;
     title?: string;
     badge?: string;
+    tone?: 'surface' | 'cream' | 'sage';
+};
+
+const toneClass = {
+    surface: 'bg-dashboard-surface',
+    cream: 'bg-dashboard-surface-low',
+    sage: 'bg-dashboard-surface-container',
 };
 
 export default function Card({
@@ -12,10 +19,11 @@ export default function Card({
     className = '',
     title,
     badge,
+    tone = 'surface',
 }: CardProps) {
     return (
         <section
-            className={`rounded-lg border border-dashboard-outline/30 bg-white p-5 shadow-sm sm:p-6 dark:border-white/10 dark:bg-white/[0.045] ${className}`}
+            className={`dashboard-clay rounded-[24px] p-5 sm:p-6 dark:bg-[#22271f] ${toneClass[tone]} ${className}`}
         >
             {(title || badge) && (
                 <div className="mb-6 flex items-center justify-between gap-3">
@@ -25,7 +33,7 @@ export default function Card({
                         </h2>
                     )}
                     {badge && (
-                        <span className="rounded-sm bg-dashboard-surface-low px-2 py-1 text-[10px] font-semibold tracking-wide text-dashboard-muted uppercase dark:bg-white/10 dark:text-white/70">
+                        <span className="dashboard-clay-inset rounded-lg bg-dashboard-surface-low px-2.5 py-1.5 text-[10px] font-semibold tracking-wide text-dashboard-muted uppercase dark:bg-white/5 dark:text-white/70">
                             {badge}
                         </span>
                     )}

@@ -1,120 +1,81 @@
-import { ArrowRight, Gauge, Shield } from 'lucide-react';
-import { motion } from 'motion/react';
+import { FileSpreadsheet, ScanSearch, Workflow } from 'lucide-react';
 
-import { Reveal, Rotate } from '@/lib/animation';
+import { Reveal, StaggerGroup, StaggerItem } from '@/lib/animation';
+
+import { ClayCard, SectionHeading } from './Clay';
+
+const problems = [
+    {
+        icon: FileSpreadsheet,
+        number: '01',
+        title: 'Data tersebar',
+        description:
+            'Data keuangan, KRI, dan bukti pendukung sering berada di banyak file dan versi.',
+    },
+    {
+        icon: ScanSearch,
+        number: '02',
+        title: 'Analisis sulit ditelusuri',
+        description:
+            'Perubahan rumus dan nilai membutuhkan jejak yang jelas untuk proses review.',
+    },
+    {
+        icon: Workflow,
+        number: '03',
+        title: 'Tindak lanjut terputus',
+        description:
+            'Temuan, persetujuan, dan action plan perlu terhubung dalam satu alur kerja.',
+    },
+];
 
 export default function LandingFeatures() {
     return (
-        <section className="mx-auto max-w-7xl px-6 py-12" id="features">
-            <Reveal className="mb-8">
-                <h2 className="text-4xl leading-tight font-bold">
-                    Platform Capabilities <br /> That Drive Decisions
-                </h2>
+        <section
+            className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24"
+            id="features"
+        >
+            <Reveal>
+                <SectionHeading
+                    className="max-w-3xl"
+                    description="Kurangi ketergantungan pada spreadsheet manual dan satukan proses analisis dari pengumpulan data sampai tindak lanjut."
+                    eyebrow="Mengapa TKMI Digital"
+                    title="Satu sumber data untuk keputusan yang lebih jelas."
+                />
             </Reveal>
-            <div className="grid gap-6 md:grid-cols-2">
-                <Reveal delay={0.1} viewportMargin="-40px">
-                    <div className="relative flex h-64 flex-col justify-between overflow-hidden rounded-3xl bg-gray-100 p-10">
-                        <div className="relative z-10 w-2/3">
-                            <div className="mb-3 flex items-center gap-2">
-                                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-lime/20">
-                                    <Gauge className="h-5 w-5 text-brand-charcoal" />
+
+            <StaggerGroup className="mt-12 grid gap-6 md:grid-cols-3">
+                {problems.map((problem, index) => (
+                    <StaggerItem key={problem.number}>
+                        <ClayCard
+                            className="group h-full rounded-[26px] p-7"
+                            tone={
+                                index === 0
+                                    ? 'cream'
+                                    : index === 1
+                                      ? 'sage'
+                                      : 'surface'
+                            }
+                        >
+                            <article>
+                                <div className="flex items-start justify-between gap-4">
+                                    <span className="clay-surface-sm flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-lime/55">
+                                        <problem.icon className="h-6 w-6" />
+                                    </span>
+                                    <span className="text-sm font-bold text-gray-400">
+                                        {problem.number}
+                                    </span>
                                 </div>
-                                <h3 className="text-2xl font-bold">
-                                    Risk Calculation Engine
+                                <h3 className="mt-8 text-xl font-bold">
+                                    {problem.title}
                                 </h3>
-                            </div>
-                            <p className="mb-6 text-gray-600">
-                                Formula KRI, threshold versioning, AUM-weighted
-                                aggregation, inherent risk, KPMR, dan composite
-                                TKMI — semua auditable.
-                            </p>
-                            <a
-                                className="flex items-center space-x-2 text-sm font-medium text-brand-charcoal hover:text-brand-charcoal/70"
-                                href="#modules"
-                            >
-                                <span>Lihat Detail</span>
-                                <ArrowRight className="h-4 w-4" />
-                            </a>
-                        </div>
-                        <motion.div
-                            className="shape-blob-1 absolute right-0 bottom-0 h-32 w-32 translate-x-1/4 translate-y-1/4 bg-brand-lime"
-                            animate={{ rotate: 360 }}
-                            transition={{
-                                duration: 18,
-                                repeat: Infinity,
-                                ease: 'linear',
-                            }}
-                        />
-                        <motion.div
-                            className="absolute right-12 bottom-0 h-20 w-16 rounded-t-full bg-brand-charcoal"
-                            animate={{ y: [0, -6, 0] }}
-                            transition={{
-                                duration: 3,
-                                repeat: Infinity,
-                                ease: 'easeInOut',
-                            }}
-                        />
-                    </div>
-                </Reveal>
-                <Reveal delay={0.2} viewportMargin="-40px">
-                    <div className="relative flex h-64 flex-col justify-between overflow-hidden rounded-3xl bg-gray-100 p-10">
-                        <div className="relative z-10 w-2/3">
-                            <div className="mb-3 flex items-center gap-2">
-                                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-100">
-                                    <Shield className="h-5 w-5 text-purple-600" />
-                                </div>
-                                <h3 className="text-2xl font-bold">
-                                    Governance Workflow
-                                </h3>
-                            </div>
-                            <p className="mb-6 text-gray-600">
-                                Maker-checker, evidence repository, role-based
-                                approval, audit trail, dan regulatory sign-off —
-                                siap audit OJK.
-                            </p>
-                            <a
-                                className="flex items-center space-x-2 text-sm font-medium text-purple-600 hover:text-purple-700"
-                                href="#modules"
-                            >
-                                <span>Lihat Detail</span>
-                                <ArrowRight className="h-4 w-4" />
-                            </a>
-                        </div>
-                        <div className="absolute top-1/2 right-8 flex h-32 w-32 -translate-y-1/2 items-center justify-center rounded-full border-8 border-gray-200">
-                            <Rotate className="absolute h-full w-full">
-                                <div className="h-full w-full rounded-full border-8 border-brand-lime border-t-transparent border-r-transparent" />
-                            </Rotate>
-                            <Rotate
-                                className="absolute h-full w-full"
-                                duration={30}
-                                degrees={-360}
-                            >
-                                <div className="h-full w-full rounded-full border-8 border-brand-charcoal border-r-transparent border-b-transparent border-l-transparent" />
-                            </Rotate>
-                            <svg
-                                className="absolute h-16 w-16 text-black"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth={2}
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    d="M7 17L17 7M17 7H10M17 7V14"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                />
-                                <path
-                                    d="M3 20c2-2 4-6 7-4s5 2 7-4"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                />
-                            </svg>
-                        </div>
-                    </div>
-                </Reveal>
-            </div>
+                                <p className="mt-3 leading-7 text-clay-olive">
+                                    {problem.description}
+                                </p>
+                            </article>
+                        </ClayCard>
+                    </StaggerItem>
+                ))}
+            </StaggerGroup>
         </section>
     );
 }

@@ -24,15 +24,18 @@ export default function FactorTable() {
                     </th>
                 </tr>
             </thead>
-            <tbody className="divide-y divide-dashboard-outline/30 dark:divide-white/10">
+            <tbody className="divide-y divide-dashboard-outline/40 dark:divide-white/10">
                 {factors.map((factor) => (
-                    <tr key={factor.key}>
+                    <tr
+                        className="transition-colors hover:bg-white/30 dark:hover:bg-white/[0.025]"
+                        key={factor.key}
+                    >
                         <td className="py-4 pr-4 text-xs font-semibold text-dashboard-ink dark:text-white">
                             {factor.label}
                         </td>
                         <td className="py-4">
                             <span
-                                className={`inline-block rounded-sm px-2 py-1 font-mono text-[10px] font-bold tabular-nums ${scoreColor(factor.score)}`}
+                                className={`dashboard-clay-inset inline-block rounded-lg px-2 py-1 font-mono text-[10px] font-bold tabular-nums ${scoreColor(factor.score)}`}
                             >
                                 {factor.score.toFixed(2)}
                             </span>

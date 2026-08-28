@@ -1,157 +1,154 @@
-import { Activity, Gauge, Shield } from 'lucide-react';
-import { motion } from 'motion/react';
+import {
+    AlertTriangle,
+    ArrowUpRight,
+    CheckCircle2,
+    CircleGauge,
+    TrendingUp,
+} from 'lucide-react';
 
-import { Counter, EASE, Reveal } from '@/lib/animation';
+import { Counter, Reveal } from '@/lib/animation';
+
+import { ClayCard, SectionHeading } from './Clay';
+import LandingTrendChart from './LandingTrendChart';
+
+const metrics = [
+    { label: 'Inherent Risk', value: '1.15', status: 'Rendah' },
+    { label: 'KPMR', value: '1.08', status: 'Memadai' },
+    { label: 'Action Plan', value: '03', status: 'Dipantau' },
+];
 
 export default function LandingBanner() {
     return (
         <section
-            className="relative mx-auto max-w-7xl px-6 py-20"
+            className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24"
             id="platform"
         >
-            <div className="relative flex h-80 flex-col items-center justify-between overflow-hidden rounded-3xl bg-gray-900 p-12 md:flex-row md:p-20">
-                <Reveal className="relative z-10 w-full md:w-1/2" y={20}>
-                    <h2 className="mb-8 text-4xl leading-tight font-bold text-white">
-                        Unified Dashboard <br /> for Risk Intelligence
-                    </h2>
-                    <div className="flex flex-wrap gap-4">
-                        <button
-                            className="inline-flex items-center space-x-2 rounded-full bg-white/10 px-6 py-3 font-medium text-white hover:bg-white/20"
-                            type="button"
-                        >
-                            <Shield className="h-5 w-5" />
-                            <span>Risk Profile</span>
-                        </button>
-                        <button
-                            className="inline-flex items-center space-x-2 rounded-full bg-white/10 px-6 py-3 font-medium text-white hover:bg-white/20"
-                            type="button"
-                        >
-                            <Gauge className="h-5 w-5" />
-                            <span>KPMR Assessment</span>
-                        </button>
-                        <button
-                            className="inline-flex items-center space-x-2 rounded-full bg-brand-lime px-6 py-3 font-medium text-brand-charcoal hover:bg-brand-lime/90"
-                            type="button"
-                        >
-                            <Activity className="h-5 w-5" />
-                            <span>Stress Test</span>
-                        </button>
-                    </div>
-                </Reveal>
-            </div>
-            <motion.div
-                className="absolute right-20 bottom-0 z-20 h-[500px] w-[260px] translate-y-1/4 rounded-[38px] border-[9px] border-gray-900 bg-white shadow-2xl"
-                initial={{ opacity: 0, y: 120 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.7, ease: EASE, delay: 0.2 }}
-            >
-                {/* Tombol kiri */}
-                <div className="absolute top-24 -left-[13px] h-10 w-1 rounded-l-md bg-gray-800" />
-                <div className="absolute top-40 -left-[13px] h-14 w-1 rounded-l-md bg-gray-800" />
-                <div className="absolute top-56 -left-[13px] h-14 w-1 rounded-l-md bg-gray-800" />
+            <Reveal>
+                <SectionHeading
+                    align="center"
+                    className="max-w-3xl"
+                    description="Metrik utama, tren risiko, dan status tindak lanjut tersedia dalam satu tampilan yang mudah dibandingkan."
+                    eyebrow="Platform terpadu"
+                    title="Lihat kondisi perusahaan tanpa kehilangan konteks."
+                />
+            </Reveal>
 
-                {/* Tombol kanan */}
-                <div className="absolute top-36 -right-[13px] h-20 w-1 rounded-r-md bg-gray-800" />
-
-                {/* Screen */}
-                <div className="relative h-full w-full overflow-hidden rounded-[28px] bg-white">
-                    {/* Dynamic Island / Notch */}
-                    <div className="absolute top-3 left-1/2 z-20 h-6 w-20 -translate-x-1/2 rounded-full bg-gray-950">
-                        <div className="absolute top-1/2 right-2 h-2 w-2 -translate-y-1/2 rounded-full bg-gray-800" />
-                    </div>
-
-                    {/* Content */}
-                    <div className="h-full overflow-y-auto px-4 pt-12 pb-8">
-                        <p className="mb-1 text-center text-xs text-gray-400">
-                            TKMI COMPOSITE
-                        </p>
-
-                        <h3 className="mb-4 text-center text-3xl font-bold text-gray-900">
-                            <Counter
-                                value={1.1225}
-                                decimals={4}
-                                duration={1.5}
-                            />
-                        </h3>
-
-                        <p className="mb-6 text-center text-xs font-medium text-brand-charcoal">
-                            Rating 1 — No Action Plan Required
-                        </p>
-
-                        <div className="mb-5 rounded-2xl bg-gray-900 p-4 text-white">
-                            <p className="text-xs text-gray-400">
-                                Inherent Risk
-                            </p>
-
-                            <p className="text-2xl font-bold">
-                                <Counter
-                                    value={1.15}
-                                    decimals={2}
-                                    duration={1.5}
-                                    delay={0.4}
-                                />
-                            </p>
-                        </div>
-
-                        <p className="mb-3 text-xs font-bold tracking-wider text-gray-400">
-                            KEY METRICS
-                        </p>
-
-                        <div className="space-y-4">
-                            <div className="flex items-center justify-between">
-                                <div className="flex items-center gap-2">
-                                    <div className="h-7 w-7 rounded-full bg-brand-charcoal" />
-
-                                    <p className="text-sm font-semibold text-gray-900">
-                                        KPMR Score
-                                    </p>
-                                </div>
-
-                                <p className="text-sm font-bold text-brand-charcoal">
-                                    <Counter
-                                        value={1.08}
-                                        decimals={2}
-                                        duration={1.5}
-                                        delay={0.5}
-                                    />
+            <Reveal className="mt-12" y={28}>
+                <ClayCard
+                    className="rounded-[32px] p-3 sm:p-5"
+                    lift={false}
+                    tone="cream"
+                >
+                    <div className="overflow-hidden rounded-[24px] bg-clay-surface shadow-[inset_3px_3px_9px_rgba(39,43,33,0.06),inset_-3px_-3px_8px_rgba(255,255,255,0.75)]">
+                        <div className="flex flex-col gap-4 border-b border-gray-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+                            <div>
+                                <p className="text-sm font-bold">
+                                    Dashboard Kinerja
+                                </p>
+                                <p className="mt-1 text-xs text-gray-500">
+                                    PT Manajer Investasi Indonesia · Agustus
+                                    2026
                                 </p>
                             </div>
-
-                            <div className="flex items-center justify-between">
-                                <div className="flex items-center gap-2">
-                                    <div className="h-7 w-7 rounded-full bg-brand-lime/20" />
-
-                                    <p className="text-sm font-semibold text-gray-900">
-                                        Stress Test
-                                    </p>
-                                </div>
-
-                                <p className="text-sm font-bold text-brand-charcoal">
-                                    Passed
-                                </p>
-                            </div>
-
-                            <div className="flex items-center justify-between">
-                                <div className="flex items-center gap-2">
-                                    <div className="h-7 w-7 rounded-full bg-purple-100" />
-
-                                    <p className="text-sm font-semibold text-gray-900">
-                                        AI Analyst
-                                    </p>
-                                </div>
-
-                                <p className="text-sm font-bold text-purple-600">
-                                    Active
-                                </p>
+                            <div className="flex items-center gap-2 self-start rounded-xl bg-green-50 px-3 py-2 text-xs font-semibold text-green-800 sm:self-auto">
+                                <CheckCircle2 className="h-4 w-4" />
+                                Data telah direview
                             </div>
                         </div>
-                    </div>
 
-                    {/* Home Indicator */}
-                    <div className="absolute bottom-2 left-1/2 h-1 w-24 -translate-x-1/2 rounded-full bg-gray-900" />
-                </div>
-            </motion.div>
+                        <div className="grid gap-0 lg:grid-cols-[1.4fr_0.6fr]">
+                            <div className="border-b border-gray-100 p-5 sm:p-7 lg:border-r lg:border-b-0">
+                                <div className="grid gap-3 sm:grid-cols-3">
+                                    {metrics.map((metric) => (
+                                        <div
+                                            key={metric.label}
+                                            className="clay-inset rounded-2xl p-4"
+                                        >
+                                            <p className="text-xs text-gray-500">
+                                                {metric.label}
+                                            </p>
+                                            <div className="mt-3 flex items-end justify-between gap-2">
+                                                <p className="text-2xl font-bold">
+                                                    {metric.value}
+                                                </p>
+                                                <span className="text-[11px] font-semibold text-green-800">
+                                                    {metric.status}
+                                                </span>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+
+                                <div className="mt-7">
+                                    <div className="flex items-start justify-between gap-4">
+                                        <div>
+                                            <p className="text-sm font-bold">
+                                                Tren skor komposit
+                                            </p>
+                                            <p className="mt-1 text-xs text-gray-500">
+                                                Perbandingan enam periode
+                                                terakhir
+                                            </p>
+                                        </div>
+                                        <span className="flex items-center gap-1 text-xs font-bold text-green-800">
+                                            <TrendingUp className="h-4 w-4" />
+                                            Stabil
+                                        </span>
+                                    </div>
+                                    <LandingTrendChart className="mt-5 h-48" />
+                                </div>
+                            </div>
+
+                            <aside className="p-5 sm:p-7">
+                                <div className="flex items-center gap-3">
+                                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-lime">
+                                        <CircleGauge className="h-5 w-5" />
+                                    </span>
+                                    <div>
+                                        <p className="text-xs text-gray-500">
+                                            Skor TKMI
+                                        </p>
+                                        <p className="text-2xl font-bold">
+                                            <Counter
+                                                value={1.1225}
+                                                decimals={4}
+                                                duration={1.5}
+                                            />
+                                        </p>
+                                    </div>
+                                </div>
+                                <div className="my-6 h-px bg-gray-100" />
+                                <p className="text-xs font-bold tracking-[0.12em] text-gray-400 uppercase">
+                                    Perhatian hari ini
+                                </p>
+                                <div className="mt-4 grid gap-3">
+                                    <div className="flex gap-3 rounded-xl bg-amber-50 p-3">
+                                        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+                                        <p className="text-xs leading-5 text-amber-950">
+                                            Tiga bukti pendukung menunggu
+                                            review.
+                                        </p>
+                                    </div>
+                                    <div className="flex gap-3 rounded-xl bg-green-50 p-3">
+                                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-green-700" />
+                                        <p className="text-xs leading-5 text-green-950">
+                                            Seluruh threshold KRI telah
+                                            terverifikasi.
+                                        </p>
+                                    </div>
+                                </div>
+                                <a
+                                    className="mt-6 inline-flex items-center gap-2 text-sm font-bold"
+                                    href="#modules"
+                                >
+                                    Jelajahi modul
+                                    <ArrowUpRight className="h-4 w-4" />
+                                </a>
+                            </aside>
+                        </div>
+                    </div>
+                </ClayCard>
+            </Reveal>
         </section>
     );
 }

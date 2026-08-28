@@ -18,8 +18,8 @@ export default function TrendChart() {
     const shouldReduceMotion = useReducedMotion();
     const grid = dark ? '#ffffff14' : '#171a1414';
     const tick = dark ? '#9ca3af' : '#6b7280';
-    const line = '#c8f253';
-    const tooltipBg = dark ? '#171a14' : '#ffffff';
+    const line = '#c7ef47';
+    const tooltipBg = dark ? '#22271f' : '#f8f7f1';
     const tooltipBorder = dark ? '#ffffff1a' : '#171a1426';
 
     return (
@@ -73,8 +73,8 @@ export default function TrendChart() {
                         contentStyle={{
                             backgroundColor: tooltipBg,
                             border: `1px solid ${tooltipBorder}`,
-                            borderRadius: 4,
-                            boxShadow: 'none',
+                            borderRadius: 12,
+                            boxShadow: '5px 6px 14px rgba(39,43,33,0.14)',
                             fontSize: 12,
                         }}
                         formatter={(value) => [

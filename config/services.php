@@ -22,6 +22,17 @@ return [
         'key' => env('RESEND_API_KEY'),
     ],
 
+    'openai' => [
+        'api_key' => env('OPENAI_API_KEY'),
+        'organization' => env('OPENAI_ORGANIZATION'),
+        'base_url' => env('OPENAI_BASE_URL', 'https://api.openai.com/v1'),
+        'model' => env('TKMI_AI_MODEL', 'gpt-4o-mini'),
+        'timeout' => (int) env('TKMI_AI_TIMEOUT', 20),
+        'max_tokens' => (int) env('TKMI_AI_MAX_TOKENS', 800),
+        'enabled' => (bool) env('TKMI_AI_ENABLED', true),
+        'provider' => env('TKMI_AI_PROVIDER', 'openai'),
+    ],
+
     'ses' => [
         'key' => env('AWS_ACCESS_KEY_ID'),
         'secret' => env('AWS_SECRET_ACCESS_KEY'),
