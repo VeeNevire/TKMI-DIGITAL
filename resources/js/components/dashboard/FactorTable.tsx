@@ -1,4 +1,4 @@
-import { factors } from './dashboardData';
+import { factors as mockFactors } from './dashboardData';
 
 function scoreColor(score: number) {
     if (score <= 1.25) {
@@ -12,7 +12,11 @@ function scoreColor(score: number) {
     return 'bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-300';
 }
 
-export default function FactorTable() {
+type FactorItem = { key: string; label: string; score: number; weight: number };
+
+export default function FactorTable({ items }: { items?: FactorItem[] }) {
+    const factors = items?.length ? items : mockFactors;
+
     return (
         <table className="w-full text-sm">
             <thead>

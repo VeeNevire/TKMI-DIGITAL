@@ -10,11 +10,23 @@ import {
     YAxis,
 } from 'recharts';
 
-import { compositeScore, trend } from './dashboardData';
+import { compositeScore, trend as mockTrend } from './dashboardData';
 import { useTheme } from './theme';
 
-export default function TrendChart() {
+type TrendPoint = { label: string; score: number };
+
+export default function TrendChart({
+    items,
+    watchLimit = compositeScore.watchLimit,
+}: {
+    items?: TrendPoint[];
+    watchLimit?: number;
+}) {
     const dark = useTheme();
+    const trend = items?.length ? items : mockTrend;
+    const scores = trend.map((point) => point.score);
+    const netChange = scores.length > 1 ? scores[scores.length - 1] - scores[0] : 0;
+    const netChangePercent = scores.length > 1 && scores[0] !== 0 ? (netChange / scores[0]) * 100 : 0;
     const shouldReduceMotion = useReducedMotion();
     const grid = dark ? '#ffffff14' : '#171a1414';
     const tick = dark ? '#9ca3af' : '#6b7280';
@@ -34,7 +46,7 @@ export default function TrendChart() {
                 </span>
                 <span className="flex items-center gap-2">
                     <span className="h-px w-5 border-t border-dashed border-red-500" />
-                    Watch limit {compositeScore.watchLimit.toFixed(2)}
+                    Watch limit {watchLimit.toFixed(2)}
                 </span>
             </div>
             <ResponsiveContainer width="100%" height={270}>
@@ -57,7 +69,7 @@ export default function TrendChart() {
                     />
                     <YAxis
                         axisLine={false}
-                        domain={[1, 1.6]}
+                        domain={['dataMin - 0.1', 'dataMax + 0.1']}
                         stroke="transparent"
                         tick={{ fill: tick, fontSize: 11 }}
                         tickCount={4}
@@ -67,7 +79,7 @@ export default function TrendChart() {
                         stroke="#ef4444"
                         strokeDasharray="5 5"
                         strokeOpacity={0.65}
-                        y={1.5}
+                        y={watchLimit}
                     />
                     <Tooltip
                         contentStyle={{
@@ -104,8 +116,10 @@ export default function TrendChart() {
                 <span className="text-gray-500 dark:text-gray-400">
                     Net improvement
                 </span>
-                <span className="font-mono font-bold text-emerald-700 tabular-nums dark:text-emerald-400">
-                    -0.1875 / -14.3%
+                <span
+                    className={`font-mono font-bold tabular-nums ${netChange <= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-700 dark:text-red-400'}`}
+                >
+                    {netChange.toFixed(4)} / {netChangePercent.toFixed(1)}%
                 </span>
             </div>
         </div>

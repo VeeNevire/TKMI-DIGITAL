@@ -5,14 +5,29 @@ import { Counter, EASE } from '@/lib/animation';
 
 import { compositeScore } from './dashboardData';
 
-const { value: score, previous, rating, status, threshold } = compositeScore;
-export default function GaugeChart({ score: scoreOverride }: { score?: number }) {
+export type GaugeChartProps = {
+    score?: number;
+    previous?: number;
+    rating?: string;
+    status?: string;
+    threshold?: number;
+    watchLimit?: number;
+};
+
+export default function GaugeChart({
+    score: scoreOverride,
+    previous = compositeScore.previous,
+    rating = compositeScore.rating,
+    status = compositeScore.status,
+    threshold = compositeScore.threshold,
+    watchLimit = compositeScore.watchLimit,
+}: GaugeChartProps) {
     const shouldReduceMotion = useReducedMotion();
-    const currentScore = scoreOverride ?? score;
+    const currentScore = scoreOverride ?? compositeScore.value;
     const currentScorePosition = ((currentScore / threshold) * 100).toString() + '%';
 
     return (
-        <div aria-label="Composite score 1.1225 dari batas maksimum 2.0">
+        <div aria-label={`Composite score ${currentScore.toFixed(4)} dari batas maksimum ${threshold.toFixed(1)}`}>
             <div className="flex items-center gap-2">
                 <span className="font-mono text-3xl font-semibold tracking-[-0.03em] text-dashboard-ink tabular-nums dark:text-white">
                     <Counter value={currentScore} decimals={4} duration={1.1} />
@@ -78,7 +93,7 @@ export default function GaugeChart({ score: scoreOverride }: { score?: number })
                         Watch limit
                     </span>
                     <span className="font-mono text-sm font-medium text-dashboard-ink tabular-nums dark:text-white">
-                        1.5000
+                        {watchLimit.toFixed(4)}
                     </span>
                 </div>
                 <div className="dashboard-clay-inset flex items-center rounded-2xl bg-dashboard-surface-low/65 p-3 dark:bg-black/10">
@@ -89,7 +104,7 @@ export default function GaugeChart({ score: scoreOverride }: { score?: number })
                         Threshold maksimum
                     </span>
                     <span className="font-mono text-sm font-medium text-dashboard-ink tabular-nums dark:text-white">
-                        2.0000
+                        {threshold.toFixed(4)}
                     </span>
                 </div>
             </div>

@@ -332,18 +332,18 @@ export default function DashboardLayout({
                                 )}
                             </div>
                             <div className="flex flex-wrap gap-3">
-                                <button
-                                    className="clay-button min-h-10 rounded-xl bg-brand-charcoal px-5 text-sm font-medium text-white transition-transform hover:-translate-y-0.5 dark:bg-dashboard-accent dark:text-brand-charcoal"
-                                    type="button"
+                                <Link
+                                    className="clay-button flex min-h-10 items-center rounded-xl bg-brand-charcoal px-5 text-sm font-medium text-white transition-transform hover:-translate-y-0.5 dark:bg-dashboard-accent dark:text-brand-charcoal"
+                                    href={importPage.url()}
                                 >
                                     Import Data
-                                </button>
-                                <button
-                                    className="dashboard-clay min-h-10 rounded-xl bg-dashboard-surface px-5 text-sm font-medium transition-transform hover:-translate-y-0.5 dark:bg-[#22271f] dark:text-white"
-                                    type="button"
+                                </Link>
+                                <Link
+                                    className="dashboard-clay flex min-h-10 items-center rounded-xl bg-dashboard-surface px-5 text-sm font-medium transition-transform hover:-translate-y-0.5 dark:bg-[#22271f] dark:text-white"
+                                    href={assessmentPage.url()}
                                 >
                                     Assessment
-                                </button>
+                                </Link>
                             </div>
                         </div>
                         {children}

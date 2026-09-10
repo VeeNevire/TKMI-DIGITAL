@@ -1,5 +1,5 @@
 import { Head, useHttp } from '@inertiajs/react';
-import { FileSpreadsheet, Upload } from 'lucide-react';
+import { Download, FileSpreadsheet, Upload } from 'lucide-react';
 import { useState } from 'react';
 
 import { index as configurationIndex } from '@/actions/App/Http/Controllers/Api/AdminConfigurationController';
@@ -42,19 +42,28 @@ export default function Import() {
             >
                 <div className="mx-auto w-full max-w-3xl">
                     <div className="dashboard-clay rounded-[28px] bg-dashboard-surface p-6 sm:p-8 dark:bg-[#22271f]">
-                        <div className="flex items-start gap-4">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-dashboard-accent">
-                                <FileSpreadsheet className="h-6 w-6" />
+                        <div className="flex flex-wrap items-start justify-between gap-4">
+                            <div className="flex items-start gap-4">
+                                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-dashboard-accent">
+                                    <FileSpreadsheet className="h-6 w-6" />
+                                </div>
+                                <div>
+                                    <h2 className="text-xl font-bold">
+                                        Upload workbook TKMI
+                                    </h2>
+                                    <p className="mt-1 text-sm text-dashboard-muted">
+                                        Gunakan template dengan sheet Fund_Data,
+                                        MI_Data, KPMR_Input, dan Factor_Input.
+                                    </p>
+                                </div>
                             </div>
-                            <div>
-                                <h2 className="text-xl font-bold">
-                                    Upload workbook TKMI
-                                </h2>
-                                <p className="mt-1 text-sm text-dashboard-muted">
-                                    Gunakan template dengan sheet Fund_Data,
-                                    MI_Data, KPMR_Input, dan Factor_Input.
-                                </p>
-                            </div>
+                            <a
+                                className="dashboard-clay flex shrink-0 items-center gap-2 rounded-xl bg-dashboard-surface-low px-4 py-2.5 text-xs font-bold text-dashboard-ink transition-transform hover:-translate-y-0.5 dark:bg-white/5 dark:text-white"
+                                href="/dashboard/import/template"
+                            >
+                                <Download className="h-4 w-4" />
+                                Download Template
+                            </a>
                         </div>
                         {message && (
                             <div className="mt-5 rounded-xl bg-emerald-100 px-4 py-3 text-sm font-semibold text-emerald-800">
@@ -85,10 +94,12 @@ export default function Import() {
                             <label className="grid gap-2 text-xs font-bold">
                                 Assessment Period{' '}
                                 <span className="font-normal text-dashboard-muted">
-                                    Wajib jika workbook berisi KPMR atau Factor
-                                    input
+                                    Periode bulanan/kuartalan data ini —
+                                    wajib diisi agar bisa dipakai saat
+                                    Assessment & Calculation
                                 </span>
                                 <select
+                                    required
                                     className="rounded-xl border border-dashboard-outline/40 bg-dashboard-surface-low px-3 py-3 text-sm"
                                     value={String(
                                         http.data.assessment_period_id,

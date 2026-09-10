@@ -68,10 +68,16 @@ class StressTestController extends Controller
         abort_unless($assessment->organization_id === $request->user()->organization_id, 404);
     }
 
+    /**
+     * Same rating scale as AssessmentCalculationService's default (watch limit 1.5 / max 2.0),
+     * so a stress-tested score reads on the same "Peringkat" scale as the real assessment.
+     */
     private function rating(float $score): string
     {
         return match (true) {
-            $score <= 1 => 'low', $score <= 3 => 'moderate', default => 'high'
+            $score <= 1.5 => 'Peringkat 1 (Sehat)',
+            $score <= 2.0 => 'Peringkat 2 (Pengawasan)',
+            default => 'Peringkat 3 (Perlu Tindakan)',
         };
     }
 }

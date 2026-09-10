@@ -22,6 +22,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard/regulatory', [AdminConfigurationController::class, 'regulatoryPage'])->name('regulatory.page');
     Route::get('/dashboard/calculation-configuration', [AdminConfigurationController::class, 'calculationPage'])->name('calculation.configuration.page');
     Route::get('/dashboard/import', [InputDataController::class, 'importPage'])->name('import.page');
+    Route::get('/dashboard/import/template', [InputDataController::class, 'downloadTemplate'])->name('import.template');
     Route::get('/dashboard/assessment', [AssessmentController::class, 'page'])->name('assessment.page');
     Route::get('/dashboard/stress-ai', [AssessmentController::class, 'stressPage'])->name('stress.ai.page');
 
